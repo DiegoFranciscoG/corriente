@@ -1,0 +1,40 @@
+# Base PostGIS y recolector para desarrollo local.
+#   cp .env.example .env   (y cambia la contraseña)
+#   docker compose up -d db
+#   docker compose run --rm recolector migrar
+#   docker compose run --rm recolector recolectar --solo CENTROSUR
+services:
+  db:
+    image: postgis/postgis:18-3.6
+    environment:
+      POSTGRES_DB: corriente
+      POSTGRES_USER: corriente
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?define POSTGRES_PASSWORD en .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - datos:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U corriente -d corriente"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  recolector:
+    build: .
+    environment:
+      CORRIENTE_DB_URL: postgres://corriente:${POSTGRES_PASSWORD}@db:5432/corriente?sslmode=disable
+    depends_on:
+      db:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    volumes:
+      - ./datos:/datos:ro
+
+volumes:
+  datos:

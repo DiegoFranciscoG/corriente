@@ -1,0 +1,10 @@
+.git
+.github
+.env
+.env.*
+docs
+herramientas
+datos
+salida
+**/testdata
+**/*_test.go
