@@ -71,7 +71,7 @@ jobs:
         run: echo "clave=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
       - name: Barrios de OpenStreetMap (una vez por semana)
         id: barrios
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: lugares.json
           key: lugares-${{ steps.semana.outputs.clave }}
