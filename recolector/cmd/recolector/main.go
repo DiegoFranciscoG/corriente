@@ -5,7 +5,6 @@
 //
 //	recolector fuentes                                  páginas que se visitan
 //	recolector actualizar --estado estado --salida datos    una corrida completa
-//	recolector descargar-lugares --salida lugares.json  barrios de OpenStreetMap
 //	recolector leer --pdf aviso.pdf                     un PDF, sin base de datos
 //
 // `actualizar` junta los pasos que también se pueden correr por separado:
@@ -22,12 +21,10 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
-	"net/url"
 	"os"
 	"os/signal"
 	"strings"
 	"syscall"
-	"time"
 
 	"github.com/DiegoFranciscoG/corriente/recolector/internal/almacen"
 	"github.com/DiegoFranciscoG/corriente/recolector/internal/geo"
@@ -37,12 +34,6 @@ import (
 	"github.com/DiegoFranciscoG/corriente/recolector/internal/red"
 	"github.com/DiegoFranciscoG/corriente/recolector/internal/sitios"
 	"github.com/DiegoFranciscoG/corriente/recolector/internal/territorio"
-)
-
-const (
-	apiOverpass = "https://overpass-api.de/api/interpreter"
-	// Provincias de las empresas que escriben sus avisos como texto o PDF.
-	provinciasOSM = "EC-A,EC-C,EC-F,EC-I,EC-N,EC-P,EC-S,EC-T,EC-W,EC-X,EC-Y"
 )
 
 // errNadaLeido indica que ninguna fuente respondió: la corrida debe verse en rojo.
@@ -59,19 +50,18 @@ func main() {
 }
 
 type opciones struct {
-	pdf, solo, iso, archivo, salida, estado string
+	pdf, solo, archivo, salida, estado string
 }
 
 func ejecutar(ctx context.Context, args []string, salida io.Writer) error {
 	if len(args) == 0 {
-		return errors.New("falta el comando: fuentes, actualizar, leer, descargar-lugares, migrar, cargar-lugares, restaurar, recolectar, exportar o publicar")
+		return errors.New("falta el comando: fuentes, actualizar, leer, migrar, cargar-lugares, restaurar, recolectar, exportar o publicar")
 	}
 	comando, resto := args[0], args[1:]
 	var o opciones
 	fs := flag.NewFlagSet(comando, flag.ContinueOnError)
 	fs.StringVar(&o.pdf, "pdf", "", "PDF a leer")
 	fs.StringVar(&o.solo, "solo", "", "nombres de fuentes separados por coma (vacío = todas)")
-	fs.StringVar(&o.iso, "iso", provinciasOSM, "códigos ISO 3166-2 de provincia para OpenStreetMap")
 	fs.StringVar(&o.archivo, "archivo", "", "archivo de lugares de OpenStreetMap")
 	fs.StringVar(&o.salida, "salida", "", "archivo o carpeta de salida")
 	fs.StringVar(&o.estado, "estado", "", "carpeta con lo leído en corridas anteriores")
@@ -101,18 +91,6 @@ func ejecutar(ctx context.Context, args []string, salida io.Writer) error {
 			}
 		}
 		return nil
-
-	case "descargar-lugares":
-		if o.salida == "" {
-			return errors.New("indica --salida")
-		}
-		c := red.Nuevo()
-		c.HTTP.Timeout = 4 * time.Minute
-		d, err := c.Obtener(ctx, apiOverpass+"?data="+url.QueryEscape(geo.ConsultaOverpass(strings.Split(o.iso, ","))))
-		if err != nil {
-			return err
-		}
-		return os.WriteFile(o.salida, d.Datos, 0o644)
 	}
 
 	dsn := os.Getenv("CORRIENTE_DB_URL")

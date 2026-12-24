@@ -316,7 +316,7 @@ function Pagina({ datos, cantones, mapa, ahora, canton, buscado, sinRed, elegir 
         <p className="creditos">
           Hecha por <a href="https://github.com/DiegoFranciscoG">Diego Francisco Granda</a> en Cuenca.{' '}
           <a href="https://github.com/DiegoFranciscoG/corriente">Código abierto</a>. División política del
-          INEC; barrios de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.
+          INEC.
         </p>
       </footer>
     </>

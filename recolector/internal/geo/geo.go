@@ -60,12 +60,3 @@ func LeerLugaresOSM(r io.Reader) ([]Lugar, error) {
 	}
 	return out, nil
 }
-
-// ConsultaOverpass arma la consulta de lugares con nombre para las provincias
-// dadas por su código ISO 3166-2 (EC-T es Tungurahua, EC-I Imbabura).
-func ConsultaOverpass(iso []string) string {
-	return fmt.Sprintf(`[out:json][timeout:180];
-area["ISO3166-2"~"^(%s)$"]->.zona;
-nwr(area.zona)["place"~"^(neighbourhood|suburb|quarter|hamlet|village|isolated_dwelling|locality|town)$"]["name"];
-out center tags;`, strings.Join(iso, "|"))
-}

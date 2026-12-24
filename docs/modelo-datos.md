@@ -78,7 +78,8 @@ Provincias (2 dígitos), cantones (4) y parroquias (6) con el código DPA del IN
 forma en `geom`.
 
 ### `lugar`
-Barrios y comunidades de OpenStreetMap, con el cantón en el que caen (`ST_Covers`).
+Barrios y comunidades con el cantón en el que caen (`ST_Covers`). Está vacía en la web publicada: se puede
+llenar a mano con `cargar-lugares --archivo`, a partir de una descarga propia de OpenStreetMap (ODbL).
 
 ### Cómo se ubica un sector
 1. Se busca solo donde puede estar: el cantón que dice el aviso; si no lo dice, la provincia del documento;

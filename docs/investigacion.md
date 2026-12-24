@@ -67,7 +67,9 @@ pero el orden de lectura no respeta las filas; por eso se usa la posición de ca
   1.257 parroquias), a través del paquete `ecuador-utils` 2.0.0 (MIT).
 - **Límites de los cantones:** repositorio `Ecuador-geoJSON` (MIT), simplificados sin abrir huecos entre
   vecinos. La capa es anterior a 2013: La Concordia se movió a Santo Domingo.
-- **Barrios y comunidades:** OpenStreetMap (ODbL, exige atribución), una vez por semana.
+- **Barrios y comunidades:** no se cargan. OpenStreetMap los tiene (ODbL), pero su servidor de consultas pide
+  en `robots.txt` que los programas no lo lean, y aquí se respeta. Por eso un aviso que solo nombra un barrio
+  puede quedar sin cantón, y la web lo dice.
 - **Área de cada empresa:** Banco Central del Ecuador, Apunte de Economía 31, cuadro 2 (datos del CONELEC);
   para Emelnorte, la lista de sus agencias. Es por provincia: en las que comparten dos empresas, se
   muestran las dos.

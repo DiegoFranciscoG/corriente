@@ -66,30 +66,11 @@ jobs:
           esac
           mkdir -p historia/estado
 
-      - name: Semana del mapa
-        id: semana
-        run: echo "clave=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
-      - name: Barrios de OpenStreetMap (una vez por semana)
-        id: barrios
-        uses: actions/cache@v5
-        with:
-          path: lugares.json
-          key: lugares-${{ steps.semana.outputs.clave }}
-          restore-keys: lugares-
-      - name: Bajar los barrios si no están
-        if: steps.barrios.outputs.cache-hit != 'true'
-        continue-on-error: true # sin ellos la página sigue; solo ubica menos sectores
-        run: |
-          "$RUNNER_TEMP/recolector" descargar-lugares --salida lugares.nuevo
-          mv lugares.nuevo lugares.json
-
       - name: Leer, ubicar y preparar los datos
         id: actualizar
         continue-on-error: true
         run: |
-          lugares=()
-          if [ -s lugares.json ]; then lugares=(--archivo lugares.json); fi
-          "$RUNNER_TEMP/recolector" actualizar --estado historia/estado --salida datos-web "${lugares[@]}" | tee resumen.json
+          "$RUNNER_TEMP/recolector" actualizar --estado historia/estado --salida datos-web | tee resumen.json
           test "${PIPESTATUS[0]}" -eq 0
       - name: Resumen de la corrida
         if: always()
