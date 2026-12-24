@@ -1,8 +1,9 @@
-# Base PostGIS y recolector para desarrollo local.
-#   cp .env.example .env   (y cambia la contraseña)
-#   docker compose up -d db
-#   docker compose run --rm recolector migrar
-#   docker compose run --rm recolector recolectar --solo CENTROSUR
+# Todo en tu computadora, con los avisos reales de hoy:
+#   cp .env.example .env      (y cambia la contraseña)
+#   docker compose up --build
+#   abre http://localhost:8080
+#
+# Para volver a leer las páginas:  docker compose run --rm recolector
 services:
   db:
     image: postgis/postgis:18-3.6
@@ -13,15 +14,17 @@ services:
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
-      - datos:/var/lib/postgresql
+      - base:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U corriente -d corriente"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U corriente -d corriente"]
       interval: 5s
       timeout: 3s
       retries: 20
 
+  # Lee las páginas oficiales una vez y termina.
   recolector:
     build: .
+    command: ["actualizar", "--salida", "/publicar"]
     environment:
       CORRIENTE_DB_URL: postgres://corriente:${POSTGRES_PASSWORD}@db:5432/corriente?sslmode=disable
     depends_on:
@@ -34,7 +37,25 @@ services:
       - no-new-privileges:true
     cap_drop: [ALL]
     volumes:
-      - ./datos:/datos:ro
+      - publicado:/publicar
+
+  # La primera lectura tarda un par de minutos; mientras tanto la página lo dice.
+  web:
+    build: ./web
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      recolector:
+        condition: service_started
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    volumes:
+      - publicado:/usr/share/nginx/html/datos:ro
 
 volumes:
-  datos:
+  base:
+  publicado:

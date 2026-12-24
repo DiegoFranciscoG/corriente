@@ -1,0 +1,168 @@
+name: Leer avisos y publicar
+
+# Cada tres horas lee las páginas de las empresas eléctricas, guarda la historia
+# en la rama `datos` y publica la web con lo que encontró.
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "*.md"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  leer:
+    name: Leer los avisos oficiales
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write # solo para la rama `datos`
+    outputs:
+      lectura: ${{ steps.actualizar.outcome }}
+    services:
+      postgis:
+        image: postgis/postgis:18-3.6
+        env:
+          POSTGRES_USER: corriente
+          # Base desechable: vive lo que dura el trabajo y no sale del ejecutor.
+          POSTGRES_PASSWORD: ${{ github.run_id }}
+          POSTGRES_DB: corriente
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U corriente"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      CORRIENTE_DB_URL: postgres://corriente:${{ github.run_id }}@127.0.0.1:5432/corriente?sslmode=disable
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - name: Instalar pdftotext
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends poppler-utils
+      - name: Compilar
+        run: go build -o "$RUNNER_TEMP/recolector" ./recolector/cmd/recolector
+
+      - name: Traer lo leído en corridas anteriores
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          repo="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          estado=0
+          git ls-remote --exit-code --heads "$repo" datos > /dev/null || estado=$?
+          case "$estado" in
+            0) git clone --quiet --depth 1 --branch datos "$repo" historia ;;
+            2) git init --quiet -b datos historia && git -C historia remote add origin "$repo" ;;
+            *) echo "::error::No se pudo consultar la rama datos"; exit 1 ;;
+          esac
+          mkdir -p historia/estado
+
+      - name: Semana del mapa
+        id: semana
+        run: echo "clave=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      - name: Barrios de OpenStreetMap (una vez por semana)
+        id: barrios
+        uses: actions/cache@v5
+        with:
+          path: lugares.json
+          key: lugares-${{ steps.semana.outputs.clave }}
+          restore-keys: lugares-
+      - name: Bajar los barrios si no están
+        if: steps.barrios.outputs.cache-hit != 'true'
+        continue-on-error: true # sin ellos la página sigue; solo ubica menos sectores
+        run: |
+          "$RUNNER_TEMP/recolector" descargar-lugares --salida lugares.nuevo
+          mv lugares.nuevo lugares.json
+
+      - name: Leer, ubicar y preparar los datos
+        id: actualizar
+        continue-on-error: true
+        run: |
+          lugares=()
+          if [ -s lugares.json ]; then lugares=(--archivo lugares.json); fi
+          "$RUNNER_TEMP/recolector" actualizar --estado historia/estado --salida datos-web "${lugares[@]}" | tee resumen.json
+          test "${PIPESTATUS[0]}" -eq 0
+      - name: Resumen de la corrida
+        if: always()
+        run: |
+          {
+            echo "| Fuente | Resultado | Cortes | Nuevos |"
+            echo "|---|---|---|---|"
+            jq -r '.[] | "| \(.fuente) | \(if .bien then "bien" else .detalle end) | \(.cortes) | \(.cortes_nuevos) |"' resumen.json
+          } >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Guardar la historia en la rama datos
+        run: |
+          test -s datos-web/avisos.json
+          cp datos-web/avisos.csv datos-web/avisos.geojson historia/
+          cd historia
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit --quiet -m "datos: lectura del $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push --quiet origin HEAD:datos
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: datos-web
+          path: datos-web
+          retention-days: 3
+
+  web:
+    name: Armar la web
+    runs-on: ubuntu-24.04
+    needs: leer
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: datos-web
+          path: web/public/datos
+      - name: Compilar
+        working-directory: web
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+      - uses: actions/configure-pages@v6.0.0
+      - uses: actions/upload-pages-artifact@v5.0.1
+        with:
+          path: web/dist
+
+  publicar:
+    name: Publicar en GitHub Pages
+    runs-on: ubuntu-24.04
+    needs: web
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5.0.1
+
+  avisar:
+    name: Ninguna página respondió
+    runs-on: ubuntu-24.04
+    needs: [leer, publicar]
+    if: always() && needs.leer.outputs.lectura == 'failure'
+    steps:
+      - run: |
+          echo "::error::Ninguna fuente se pudo leer. La web está publicada y lo dice."
+          exit 1
