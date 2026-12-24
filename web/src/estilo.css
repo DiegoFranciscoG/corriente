@@ -1,0 +1,860 @@
+/* Una casa a medio construir al final de la tarde: arriba el cielo, después la
+   pared pintada y abajo el zócalo. La luz del foco se usa solo para lo que está
+   prendido, para los botones y para el foco del teclado. */
+
+:root {
+  --noche: #14243c;
+  --cielo: #2b4161;
+  --pared: #a9d5c6;
+  --pared-sombra: #8fc4b3;
+  --cal: #f1f6f2;
+  --concreto: #d3cfc6;
+  --foco: #ffb950;
+  --zocalo: #521812;
+  --rotulo: "Truculenta Variable", "Arial Narrow", sans-serif;
+  --texto: "Chivo Variable", Arial, sans-serif;
+  --lado: clamp(1.1rem, 4vw, 4rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--pared);
+  color: var(--noche);
+  font-family: var(--texto);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+h2 {
+  font-family: var(--rotulo);
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+main :focus-visible {
+  outline-color: var(--noche);
+}
+
+h1:focus-visible,
+h1:focus {
+  outline: none;
+}
+
+.enlace {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.boton {
+  display: inline-block;
+  padding: 0.7em 1.1em;
+  border: 2px solid var(--noche);
+  background: var(--noche);
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.boton-claro {
+  background: transparent;
+  color: var(--noche);
+}
+
+.letra-chica {
+  font-size: 0.9rem;
+}
+
+/* Portada */
+
+.portada {
+  position: relative;
+  overflow: hidden;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(var(--noche) 0%, var(--cielo) 48%, #6d6078 76%, #cf8f7b 100%);
+  color: #fff;
+}
+
+.portada-vacia {
+  min-height: 100svh;
+}
+
+.portada-texto {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 47rem);
+  padding: 1.4rem var(--lado) 0;
+}
+
+.marca {
+  font-family: var(--rotulo);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.marca button {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+h1 {
+  margin-top: clamp(1.2rem, 5vh, 3.2rem);
+  font-family: var(--rotulo);
+  font-size: clamp(3.2rem, 7.2vw, 6.6rem);
+  font-weight: 850;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1.respuesta {
+  font-size: clamp(2.5rem, 4.6vw, 4.4rem);
+  line-height: 0.93;
+}
+
+.bajada {
+  max-width: 34rem;
+  margin-top: 1rem;
+  font-size: 1.15rem;
+}
+
+.leido {
+  margin-top: 0.9rem;
+  font-size: 0.95rem;
+}
+
+.leido-viejo {
+  display: inline-block;
+  padding: 0.35em 0.7em;
+  background: var(--foco);
+  color: var(--noche);
+  font-weight: 600;
+}
+
+/* Buscador */
+
+.buscador {
+  position: relative;
+  max-width: 28rem;
+  margin-top: 1.4rem;
+}
+
+.buscador label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.buscador input {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 0;
+  border-bottom: 5px solid var(--foco);
+  border-radius: 0;
+  background: var(--cal);
+  color: var(--noche);
+  font-size: 1.2rem;
+}
+
+.buscador input::placeholder {
+  color: #56667a;
+}
+
+.hallados {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  max-height: 22rem;
+  overflow: auto;
+  background: #fff;
+  color: var(--noche);
+  box-shadow: 0 12px 30px rgb(10 18 30 / 0.45);
+}
+
+.hallados > div {
+  padding: 0.6rem 0.9rem;
+  cursor: pointer;
+}
+
+.hallados span {
+  color: #46566b;
+  font-size: 0.95rem;
+}
+
+.hallados [aria-selected="true"] {
+  background: var(--foco);
+}
+
+.hallados [aria-selected="true"] span {
+  color: var(--noche);
+}
+
+.nada:empty {
+  display: none;
+}
+
+.nada {
+  margin-top: 0.5rem;
+}
+
+.buscador .enlace {
+  margin-top: 0.6rem;
+}
+
+/* El edificio: la imagen ocupa todo el ancho y la casa queda a la derecha */
+
+.portada-casa {
+  position: relative;
+  margin-top: auto;
+}
+
+.edificio {
+  position: relative;
+  width: 100%;
+  /* la última franja de la foto es la vereda, que aquí la hacen los días */
+  margin-bottom: -0.55%;
+}
+
+.edificio img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.edificio-corte {
+  position: absolute;
+  inset: 0;
+  animation: apagar 0.42s steps(1) both;
+  animation-delay: calc(0.35s + var(--turno) * 0.09s);
+}
+
+.edificio-duda {
+  opacity: 0.55;
+  animation: none;
+}
+
+/* Como se va la luz de verdad: parpadea y se apaga */
+@keyframes apagar {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.7;
+  }
+  55% {
+    opacity: 0.15;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.casa-nose .edificio-foto {
+  filter: saturate(0.12) brightness(0.62) contrast(0.85);
+}
+
+.hora {
+  position: absolute;
+  font-family: var(--rotulo);
+  font-weight: 700;
+  line-height: 1;
+  color: #e8e4dd;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.75);
+  white-space: nowrap;
+}
+
+.hora {
+  transform: translate(-50%, 55%);
+  font-size: clamp(0.68rem, 1.15vw, 1.15rem);
+}
+
+.hora-corte {
+  color: var(--foco);
+}
+
+.hora-actual::after {
+  content: " ahora";
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.dias {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  overflow-x: auto;
+  background: var(--noche);
+  scrollbar-width: thin;
+}
+
+.dias button {
+  flex: 1 0 4.2rem;
+  padding: 0.55rem 0.4rem 0.7rem;
+  border: 0;
+  border-top: 6px solid var(--foco);
+  background: none;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.casa-nose .dias button,
+.casa-posible .dias button {
+  border-top-color: #7d8a9b;
+}
+
+.dias .con-corte,
+.casa-posible .dias .con-corte {
+  border-top-color: #000;
+}
+
+.dias strong {
+  display: block;
+  font-family: var(--rotulo);
+  font-size: 1.7rem;
+}
+
+.dias [aria-pressed="true"] {
+  background: var(--cal);
+  color: var(--noche);
+}
+
+.dias button:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Pared pintada: los avisos */
+
+.pared {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  padding: clamp(2.5rem, 7vw, 6rem) var(--lado);
+}
+
+.avisos > .corte,
+.sin-hora {
+  margin-top: 2rem;
+}
+
+.corte h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+  font-weight: 500;
+}
+
+.corte-dia {
+  flex-basis: 100%;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.corte-dia::first-letter {
+  text-transform: uppercase;
+}
+
+.corte-horas {
+  font-family: var(--rotulo);
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  font-weight: 850;
+  line-height: 0.95;
+}
+
+.corte-horas small {
+  font-size: 0.6em;
+  font-weight: 600;
+}
+
+.corte-nota {
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+.corte-buscado {
+  padding: 1.2rem;
+  margin-inline: -1.2rem;
+  background: var(--foco);
+}
+
+.corte-retirado .corte-horas,
+.corte-retirado .lugares {
+  text-decoration: line-through;
+}
+
+.lugares {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.8rem;
+}
+
+.lugares li {
+  padding: 0.25em 0.6em;
+  background: var(--cal);
+  line-height: 1.3;
+}
+
+.corte-pie {
+  margin-top: 0.8rem;
+  font-size: 0.98rem;
+}
+
+.compartir,
+.seguir-botones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.sin-hora h3 {
+  font-family: var(--rotulo);
+  font-size: 1.6rem;
+  line-height: 1.05;
+}
+
+.sin-hora li,
+.preguntar li {
+  margin-top: 0.7rem;
+}
+
+.preguntar {
+  margin-top: 2rem;
+  padding-top: 0.8rem;
+  border-top: 3px solid var(--noche);
+}
+
+.avisos > p {
+  max-width: 38rem;
+  margin-top: 1rem;
+}
+
+.avisos-pais {
+  display: grid;
+  gap: 2.4rem clamp(2rem, 5vw, 4.5rem);
+  margin-top: 2.2rem;
+}
+
+.al-lado {
+  display: grid;
+  gap: 3rem;
+  align-content: start;
+}
+
+.preparar dl {
+  margin-top: 1.2rem;
+}
+
+.preparar dl div + div {
+  margin-top: 0.9rem;
+}
+
+.preparar dt {
+  font-weight: 700;
+}
+
+.preparar .letra-chica,
+.seguir p {
+  margin-top: 1rem;
+}
+
+.seguir {
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  background: var(--cal);
+}
+
+.seguir h2 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+
+/* El país de noche */
+
+.noche {
+  display: grid;
+  gap: 2rem;
+  padding: clamp(2.5rem, 7vw, 6rem) var(--lado);
+  background: var(--noche);
+  color: #fff;
+}
+
+.leyenda {
+  margin-top: 1.6rem;
+}
+
+.leyenda li {
+  position: relative;
+  padding-left: 2.1rem;
+  margin-top: 0.6rem;
+}
+
+.leyenda li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 2px solid transparent;
+}
+
+.leyenda .corte::before {
+  background: #000;
+  border-color: var(--foco);
+}
+
+.leyenda .posible::before {
+  background: #8a6a3f;
+}
+
+.leyenda .sin::before {
+  background: var(--foco);
+}
+
+.leyenda .nose::before {
+  background: repeating-linear-gradient(135deg, #7d8a9b 0 2px, #31435d 2px 6px);
+}
+
+.cantones-corte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.6rem;
+}
+
+.cantones-corte button {
+  padding: 0.5em 0.9em;
+  border: 2px solid var(--foco);
+  background: #000;
+  color: #fff;
+}
+
+.noche :focus-visible {
+  outline-color: #fff;
+}
+
+.mapa {
+  width: 100%;
+  max-height: 88svh;
+}
+
+.canton {
+  stroke: var(--noche);
+  stroke-width: 1;
+  cursor: pointer;
+}
+
+.canton.sin {
+  fill: var(--foco);
+}
+
+.canton.posible {
+  fill: #8a6a3f;
+}
+
+.canton.corte {
+  fill: #000;
+  stroke: var(--foco);
+  stroke-width: 3;
+}
+
+.canton.nose {
+  fill: url(#rayado);
+}
+
+.canton:hover {
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.canton.elegido {
+  stroke: #fff;
+  stroke-width: 5;
+}
+
+.rayado-fondo {
+  fill: #31435d;
+}
+
+.rayado-linea {
+  stroke: #7d8a9b;
+  stroke-width: 2.4;
+}
+
+.marco-islas {
+  fill: none;
+  stroke: #56667a;
+  stroke-width: 1.5;
+}
+
+/* Quién avisa */
+
+.empresas {
+  padding: clamp(2.5rem, 7vw, 6rem) var(--lado);
+  background: var(--concreto);
+}
+
+.empresas h2 {
+  max-width: 20ch;
+}
+
+.empresas-bajada {
+  max-width: 40rem;
+  margin-top: 1rem;
+}
+
+table {
+  width: 100%;
+  margin-top: 2rem;
+  border-collapse: collapse;
+}
+
+thead th {
+  padding: 0 1rem 0.5rem 0;
+  text-align: left;
+  font-weight: 600;
+}
+
+tbody th,
+tbody td {
+  padding: 0.75rem 1rem 0.75rem 0;
+  border-top: 2px solid var(--noche);
+  text-align: left;
+  vertical-align: top;
+}
+
+tbody th {
+  font-weight: 700;
+}
+
+tbody small {
+  display: block;
+  max-width: 30rem;
+  font-size: 0.92rem;
+  font-weight: 400;
+}
+
+tbody tr:not(.habla) td {
+  color: #3f4c5e;
+}
+
+/* Zócalo */
+
+.zocalo {
+  display: grid;
+  gap: 2.4rem clamp(2rem, 6vw, 5rem);
+  padding: clamp(2.5rem, 6vw, 5rem) var(--lado);
+  background: var(--zocalo);
+  color: #fbeee6;
+}
+
+.zocalo h2 {
+  font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+}
+
+.zocalo p {
+  max-width: 36rem;
+  margin-top: 0.8rem;
+}
+
+.zocalo .creditos {
+  max-width: none;
+}
+
+.zocalo :focus-visible {
+  outline-color: var(--foco);
+}
+
+@media (min-width: 900px) {
+  .portada {
+    display: grid;
+  }
+
+  .portada-texto,
+  .portada-casa {
+    grid-area: 1 / 1;
+  }
+
+  /* El texto llega hasta el poste, que está al 38 % del ancho */
+  .portada-texto {
+    width: 38%;
+    padding-right: 0;
+    padding-bottom: 7rem;
+  }
+
+  .portada-casa {
+    align-self: end;
+  }
+
+  /* Los cables se pierden en la oscuridad antes de llegar al texto */
+  .edificio img {
+    mask-image: linear-gradient(90deg, transparent 6%, #000 37%);
+  }
+
+  .pared {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+
+  .pared > .avisos:only-child {
+    grid-column: 1 / -1;
+  }
+
+  .avisos-pais {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .noche {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    align-items: center;
+  }
+
+  .zocalo {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .zocalo .creditos {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 899.98px) {
+  .portada-texto {
+    padding-bottom: 1.6rem;
+  }
+
+  /* En el teléfono la casa llena la pantalla y el poste queda fuera */
+  .edificio {
+    width: 185%;
+    margin-left: -83%;
+  }
+
+  .hora {
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 760px) {
+  thead {
+    display: none;
+  }
+
+  tbody tr {
+    display: block;
+    padding: 0.9rem 0;
+    border-top: 2px solid var(--noche);
+  }
+
+  tbody th,
+  tbody td {
+    display: block;
+    padding: 0.1rem 0;
+    border: 0;
+  }
+
+  tbody th {
+    font-size: 1.15rem;
+  }
+
+  tbody td:not(:empty)::before {
+    content: attr(data-columna) ": ";
+  }
+
+  tbody td:empty,
+  tbody td.ninguno {
+    display: none;
+  }
+
+  /* De las que no avisan basta el nombre, la lectura y el teléfono */
+  tbody tr:not(.habla) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 1rem;
+    padding: 0.55rem 0;
+  }
+
+  tbody tr:not(.habla) th {
+    grid-row: span 2;
+    font-size: 1.05rem;
+  }
+
+  tbody tr:not(.habla) td {
+    grid-column: 2;
+    text-align: right;
+  }
+
+  tbody tr:not(.habla) td::before {
+    content: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edificio-corte {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .dias .con-corte strong::after {
+    content: " corte";
+    font-size: 0.8rem;
+  }
+}

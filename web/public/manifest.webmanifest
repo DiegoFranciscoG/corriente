@@ -1,0 +1,15 @@
+{
+  "name": "corriente: cortes de luz en Ecuador",
+  "short_name": "corriente",
+  "description": "Mira si te van a cortar la luz, qué día y a qué hora.",
+  "lang": "es-EC",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14243c",
+  "theme_color": "#14243c",
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
