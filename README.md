@@ -102,7 +102,7 @@ GitHub Actions, cada 3 horas
 |---|---|
 | Go 1.26 | Un solo programa, rápido de compilar en cada corrida; `context` para cortar descargas lentas. |
 | pdftotext `-bbox-layout` | Da la posición de cada palabra; con eso se arman filas que el texto plano mezcla. |
-| PostgreSQL 18 + PostGIS 3.6 | Similitud de nombres (`pg_trgm`), cantón de cada barrio (`ST_Covers`) y mapa simplificado sin huecos (`ST_CoverageSimplify`). |
+| PostgreSQL 18 + PostGIS 3.6 | Similitud de nombres (`pg_trgm`) y mapa simplificado sin huecos (`ST_CoverageSimplify`). |
 | React 19 + TypeScript 7 + Vite 8 | La página es estática: no hay servidor que mantener ni que pagar. |
 | SVG propio en vez de un mapa con teselas | 222 cantones en 167 KB, sin depender de otro servicio ni mandar la ubicación a nadie. |
 | Blender | El edificio es un modelo propio, dibujado por [`arte/edificio.py`](arte/edificio.py): dos fotos iguales, con luz y sin luz. |
@@ -159,7 +159,6 @@ fuentes                                             # páginas que se visitan
 actualizar --estado carpeta --salida carpeta        # una corrida completa
 actualizar --solo ambato,emelnorte --salida carpeta # solo algunas fuentes
 leer --pdf aviso.pdf                                # un PDF, sin base de datos
-descargar-lugares --salida lugares.json             # barrios de OpenStreetMap
 ```
 
 ## Variables de entorno
@@ -188,7 +187,7 @@ npm run build && cp -r pruebas/muestra dist/datos && npm run e2e       # en el n
   aviso resaltado y mandarlo al barrio. Además: con ubicación, solo con teclado, sin conexión, sin cortes
   publicados, y accesibilidad con axe.
 
-Cobertura: 86 % del recolector (unitarias e integración juntas) y 92 % de las líneas de la web.
+Cobertura: 87 % del recolector (unitarias e integración juntas) y 92 % de las líneas de la web.
 
 ## Despliegue
 
@@ -208,7 +207,9 @@ consultas parametrizadas, política de contenido estricta en la web, permisos m�
 Actions, gitleaks y Trivy en CI, contenedores sin privilegios y de solo lectura.
 
 **Datos personales.** Algunas empresas publican nombres y números de cuenta de sus clientes. El recolector
-no abre esas páginas y borra los nombres que aparecen en títulos y motivos antes de guardar.
+no abre esas páginas y borra los nombres que reconoce en títulos, lugares y motivos antes de guardar. Lo ya
+guardado se vuelve a limpiar en cada corrida. Si ves uno que se escapó, [`SECURITY.md`](SECURITY.md) dice
+cómo avisar.
 
 ## Decisiones técnicas
 
@@ -239,7 +240,6 @@ no abre esas páginas y borra los nombres que aparecen en títulos y motivos ant
 - **Cantones y parroquias:** Clasificador Geográfico Estadístico 2026 del INEC, a través de
   [ecuador-utils](https://www.npmjs.com/package/ecuador-utils) (MIT); límites de
   [Ecuador-geoJSON](https://github.com/pabl-o-ce/Ecuador-geoJSON) (MIT), simplificados.
-- **Barrios:** © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), licencia ODbL.
 - **Tiempos de la comida:** [CDC](https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html),
   24 de noviembre de 2025.
 - **Letras:** Truculenta y Chivo, de Omnibus-Type (OFL 1.1).

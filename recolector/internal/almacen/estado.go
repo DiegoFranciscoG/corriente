@@ -13,6 +13,8 @@ import (
 	"strings"
 
 	"github.com/jackc/pgx/v5"
+
+	"github.com/DiegoFranciscoG/corriente/recolector/internal/privacidad"
 )
 
 // La base vive solo mientras dura la corrida en GitHub Actions. Lo aprendido se
@@ -26,6 +28,37 @@ var tablas = []struct{ nombre, consulta string }{
 	{"aviso_sector", `SELECT aviso_id, orden, sector_texto, es_via FROM aviso_sector ORDER BY aviso_id, orden, sector_texto`},
 	{"publicacion", `SELECT * FROM publicacion ORDER BY aviso_id, url`},
 	{"lectura", `SELECT * FROM lectura WHERE leido_en > $1::timestamptz - interval '30 days' ORDER BY fuente, leido_en`},
+}
+
+// conTexto son las columnas escritas por las empresas. Se vuelven a limpiar al
+// restaurar: si la regla que quita nombres mejora, también vale para lo guardado.
+var conTexto = map[string][]string{
+	"documento":    {"titulo"},
+	"aviso":        {"sectores_texto", "tipo_trabajo", "zona_texto"},
+	"aviso_sector": {"sector_texto"},
+}
+
+// sinNombres limpia las columnas de texto de una fila.
+func sinNombres(tabla string, fila json.RawMessage) (json.RawMessage, error) {
+	if len(conTexto[tabla]) == 0 {
+		return fila, nil
+	}
+	var campos map[string]json.RawMessage
+	if err := json.Unmarshal(fila, &campos); err != nil {
+		return nil, err
+	}
+	for _, c := range conTexto[tabla] {
+		var s *string
+		if err := json.Unmarshal(campos[c], &s); err != nil || s == nil {
+			continue // no viene en el archivo o está vacío
+		}
+		limpio, err := json.Marshal(privacidad.Limpiar(*s))
+		if err != nil {
+			return nil, err
+		}
+		campos[c] = limpio
+	}
+	return json.Marshal(campos)
 }
 
 // Exportar escribe el estado en una carpeta.
@@ -74,6 +107,11 @@ func (a *Almacen) Restaurar(ctx context.Context, carpeta string) (int, error) {
 			}
 			if len(filas) == 0 {
 				continue
+			}
+			for i, f := range filas {
+				if filas[i], err = sinNombres(t.nombre, f); err != nil {
+					return fmt.Errorf("%s: %w", t.nombre, err)
+				}
 			}
 			lista, err := json.Marshal(filas)
 			if err != nil {

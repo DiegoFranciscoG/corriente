@@ -17,8 +17,10 @@ reciba datos de la gente. Protege contra:
 - **Inyección SQL:** todas las consultas son parametrizadas.
 
 ## Datos personales
-- Algunas empresas publican nombres y cuentas de clientes. Esas páginas no se abren, y los nombres que
-  aparecen en títulos o motivos se borran antes de guardar.
+- Algunas empresas publican nombres y cuentas de clientes. Esas páginas no se abren, y los nombres que se
+  reconocen en títulos, lugares y motivos se borran antes de guardar y otra vez en cada corrida.
+- Si ves el nombre de una persona en la web o en la rama `datos`, escríbeme por GitHub, no en un issue. Se
+  quita de los datos y de su historia.
 - La web no usa cookies, analítica ni servicios de terceros. La ubicación se compara con el mapa dentro del
   teléfono y no se envía. El cantón elegido se recuerda solo en ese navegador.
 

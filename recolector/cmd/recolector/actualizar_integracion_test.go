@@ -152,6 +152,40 @@ func TestActualizarDeExtremoAExtremo(t *testing.T) {
 	}
 }
 
+// Si algo guardado todavía lleva un nombre, la siguiente corrida lo quita.
+func TestLoGuardadoSeVuelveALimpiar(t *testing.T) {
+	ctx := context.Background()
+	estado := t.TempDir()
+	if err := actualizar(ctx, abrir(t), prueba.Oficial(t), opciones{salida: t.TempDir(), estado: estado, solo: "emelnorte"}, &bytes.Buffer{}); err != nil {
+		t.Fatal(err)
+	}
+	ruta := filepath.Join(estado, "aviso.jsonl")
+	antes, err := os.ReadFile(ruta)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sucio := strings.Replace(string(antes), "en una propiedad particular", "en la propiedad del sr. fulano mengano", 1)
+	if sucio == string(antes) {
+		t.Fatal("ningún aviso de muestra habla de una propiedad particular")
+	}
+	if err := os.WriteFile(ruta, []byte(sucio), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	salida := t.TempDir()
+	if err := actualizar(ctx, abrir(t), prueba.Oficial(t), opciones{salida: salida, estado: estado, solo: "emelnorte"}, &bytes.Buffer{}); err != nil {
+		t.Fatal(err)
+	}
+	for _, f := range []string{ruta, filepath.Join(salida, "avisos.csv"), filepath.Join(salida, "avisos.json")} {
+		b, err := os.ReadFile(f)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if strings.Contains(strings.ToLower(string(b)), "fulano") {
+			t.Errorf("%s todavía tiene el nombre", filepath.Base(f))
+		}
+	}
+}
+
 func TestSiNadaRespondeLoDiceYPublicaIgual(t *testing.T) {
 	salida := t.TempDir()
 	err := actualizar(context.Background(), abrir(t), &prueba.Red{}, opciones{salida: salida}, &bytes.Buffer{})
