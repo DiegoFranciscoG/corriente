@@ -1,154 +1,104 @@
 # Modelo de datos
 
-Derivado de `docs/investigacion.md`. Dos almacenes:
+Derivado de [`investigacion.md`](investigacion.md). Hay tres lugares donde viven los datos:
 
-- **PostgreSQL 18 + PostGIS** (Docker): avisos oficiales, geografía y publicación. Lo usa el recolector en GitHub Actions y en local.
-- **Cloudflare D1** (SQLite): reportes ciudadanos y suscripciones, porque reciben escrituras públicas y deben correr gratis en el borde.
+- **PostgreSQL 18 + PostGIS:** se arma en cada corrida para ubicar sectores y comparar con lo anterior.
+- **Rama `datos`:** lo que hay que recordar entre corridas, una tabla por archivo, en JSON por líneas.
+- **GitHub Pages:** los archivos que lee la web y que cualquiera puede bajar.
 
-Todas las horas se guardan en UTC (`timestamptz`) y se muestran en `America/Guayaquil`.
+Las horas se guardan en UTC (`timestamptz`) y se muestran en la hora del cantón: UTC-5 en el continente,
+UTC-6 en Galápagos.
 
 ## Diagrama
 
 ```mermaid
 erDiagram
     distribuidora ||--o{ fuente : publica
+    distribuidora ||--o{ area_servicio : atiende
+    distribuidora ||--o{ lectura : "se visita"
     fuente ||--o{ documento : produce
     documento ||--o{ aviso : contiene
+    aviso ||--o{ publicacion : "aparece en"
     aviso ||--o{ aviso_sector : afecta
     division ||--o{ division : contiene
+    division ||--o{ area_servicio : "es atendida"
     division ||--o{ lugar : contiene
     division ||--o{ aviso_sector : ubica
     lugar ||--o{ aviso_sector : ubica
 ```
 
-## PostgreSQL + PostGIS
+## Quién avisa
 
 ### `distribuidora`
 | Campo | Tipo | Nota |
 |---|---|---|
-| codigo | text PK | `CENTROSUR`, `EEQ`, `CNEL-GYE`, `CNEL-MNB`, `EERSSA`, `EEASA`, `ELEPCO`, … |
-| nombre | text | Nombre oficial |
-| sitio | text | Web oficial |
+| codigo | text PK | `EEASA`, `EMELNORTE`, `CNEL-SUC`, … |
+| nombre, corto | text | Nombre oficial y el que se usa en la web |
+| telefono, pagina | text | Para preguntar y para abrir el original |
+| zona | text | `America/Guayaquil` o `Pacific/Galapagos` |
+| modo | text | `texto`, `hora` (sectores en imagen), `titulo` (hora en imagen), `cnel` o `cerrada` (no deja entrar) |
+| nota | text | Lo que conviene saber de su página, con fecha |
 
-### `fuente`
-Dónde se busca cada aviso.
-| Campo | Tipo | Nota |
-|---|---|---|
-| id | bigint PK | |
-| distribuidora | text FK | |
-| url | text unique | Página o PDF |
-| tipo | enum(`pagina_mae`, `pdf`, `html`, `imagen`) | |
-| activa | boolean | Se apaga si deja de existir |
+### `area_servicio`
+Provincias o cantones que atiende cada empresa. `buscar = false` significa que llega solo a una parte: se
+menciona en la web, pero no se usa para ubicar un sector que no dice el cantón.
+
+### `fuente` y `lectura`
+`fuente` es cada página que se visita. `lectura` guarda cada intento, salga bien o mal: cuándo, si se pudo
+leer y por qué no. De ahí sale «se leyó hace 23 minutos» y «no abrió».
+
+## Qué anuncia
 
 ### `documento`
-Cada archivo descargado, para poder probar de dónde salió cada aviso.
-| Campo | Tipo | Nota |
-|---|---|---|
-| id | bigint PK | |
-| fuente_id | bigint FK | |
-| url | text | URL exacta descargada |
-| sha256 | char(64) unique | Si el hash no cambia, no se vuelve a procesar |
-| obtenido_en | timestamptz | |
-| bytes | integer | |
-| texto | text | Texto extraído (`pdftotext -layout`) |
-| estado | enum(`nuevo`, `leido`, `revisar`, `error`) | `revisar` si no se pudo asignar alguna fila con confianza |
+Cada página o PDF leído, con su dirección, su huella SHA-256 y la fecha en que la empresa lo publicó. Si
+solo trae una imagen, queda el título, el día (`para_el`) y qué no se pudo leer (`dudas`).
 
 ### `aviso`
-Un corte anunciado: una fila de la plantilla `ZONA / SECTORES / TIPO DE TRABAJO / HORARIO`.
-| Campo | Tipo | Nota |
-|---|---|---|
-| id | bigint PK | |
-| documento_id | bigint FK | |
-| distribuidora | text FK | |
-| provincia_texto | text | Tal como viene en el PDF |
-| zona_texto | text | |
-| sectores_texto | text | Texto completo, sin modificar |
-| tipo_trabajo | text | |
-| inicio | timestamptz | `03:00` + fecha del título |
-| fin | timestamptz | Si `fin <= inicio`, cruza la medianoche y se suma un día |
-| metodo | enum(`plantilla`, `modelo`, `manual`) | Cómo se extrajo la fila |
-| confianza | numeric(3,2) | 0 a 1 |
-| huella | char(64) unique | Hash de distribuidora + inicio + fin + sectores normalizados; evita duplicados al republicar |
-| creado_en | timestamptz | |
+Un corte: empresa, `inicio`, `fin`, texto de los sectores sin modificar y motivo.
 
-Regla: `CHECK (fin > inicio)`; índice `(inicio, fin)` y GiST sobre `tstzrange(inicio, fin)` para buscar "cortes activos ahora".
+| Regla | Para qué |
+|---|---|
+| `CHECK (fin > inicio)` | Si la hora final es menor, el corte cruza la medianoche y se suma un día |
+| `CHECK (fin - inicio <= 72 horas)` | Un corte más largo es un error de lectura |
+| `huella` única | Empresa, horario y sectores normalizados: el mismo aviso publicado dos veces cuenta una |
+| GiST sobre `tstzrange(inicio, fin)` | Buscar qué cortes hay en un momento dado |
+
+### `publicacion`
+En qué direcciones está cada aviso y cuándo se vio por última vez. Un aviso está **retirado** cuando deja de
+aparecer en todas las direcciones donde estuvo y todavía no llegaba su fecha.
 
 ### `aviso_sector`
-Cada sector de `sectores_texto` separado y ubicado.
-| Campo | Tipo | Nota |
-|---|---|---|
-| aviso_id | bigint FK | |
-| sector_texto | text | `SAN JUAN` |
-| parroquia_dpa | char(6) FK nullable | Código DPA de la parroquia |
-| lugar_id | bigint FK nullable | Barrio o comunidad, si se encontró |
-| similitud | numeric(3,2) | Puntaje de `pg_trgm` |
-| PK | (aviso_id, sector_texto) | |
+Cada lugar del aviso por separado, en su orden, con su cantón, su parroquia o su barrio si se encontró.
+`es_via` marca las calles, que no se buscan en el mapa: la calle Cuenca de Ambato no es Cuenca.
 
-Si `similitud < 0,6`, el sector queda sin ubicar y se muestra solo como texto. Nunca se inventa una ubicación.
+## Dónde es
 
 ### `division`
-Provincias, cantones y parroquias (INEC).
-| Campo | Tipo | Nota |
-|---|---|---|
-| dpa | varchar(6) PK | 2 dígitos provincia, 4 cantón, 6 parroquia |
-| nivel | enum(`provincia`, `canton`, `parroquia`) | |
-| nombre | text | |
-| nombre_norm | text | Minúsculas, sin tildes; índice `gin_trgm_ops` |
-| padre | varchar(6) FK | |
-| geom | geometry(MultiPolygon, 4326) | Índice GiST |
+Provincias (2 dígitos), cantones (4) y parroquias (6) con el código DPA del INEC. Los cantones llevan su
+forma en `geom`.
 
 ### `lugar`
-Barrios, comunidades y sectores con nombre.
-| Campo | Tipo | Nota |
-|---|---|---|
-| id | bigint PK | |
-| nombre | text | |
-| nombre_norm | text | Índice `gin_trgm_ops` |
-| tipo | enum(`barrio`, `comunidad`, `sector`, `via`) | |
-| parroquia_dpa | varchar(6) FK | Asignada con `ST_Within` |
-| geom | geometry(Point, 4326) | |
-| origen | enum(`osm`, `inec`, `manual`) | |
-| origen_id | text | Id de OSM para atribución |
+Barrios y comunidades de OpenStreetMap, con el cantón en el que caen (`ST_Covers`).
 
-### Búsqueda de sectores
-1. Se acota por la provincia o zona del aviso (`division` del cantón).
-2. Se busca `lugar.nombre_norm % sector_norm` dentro de ese cantón, ordenado por `similarity`.
-3. Si no hay lugar, se busca entre las parroquias del cantón.
+### Cómo se ubica un sector
+1. Se busca solo donde puede estar: el cantón que dice el aviso; si no lo dice, la provincia del documento;
+   si no, el área de la empresa.
+2. Se compara contra parroquias, cantones y barrios con `pg_trgm`, sin tildes ni mayúsculas. «Ayora» calza
+   con la parroquia San José de Ayora.
+3. Por debajo de 0,75 de similitud, o si el nombre calza en dos cantones, queda sin ubicar. El aviso se
+   muestra igual, y la web dice que no se sabe el cantón.
 
-## Cloudflare D1 (SQLite)
-
-### `reporte`
-| Campo | Tipo | Nota |
-|---|---|---|
-| id | TEXT PK | ULID |
-| parroquia_dpa | TEXT | Única ubicación que se guarda |
-| estado | TEXT CHECK IN (`sin_luz`, `volvio`) | |
-| creado_en | INTEGER | Epoch UTC |
-| expira_en | INTEGER | `creado_en + 6 h`; se borra al vencer |
-| dispositivo | TEXT | HMAC-SHA256(IP + agente, sal del día); la sal se descarta a medianoche |
-
-Índice `(parroquia_dpa, creado_en)`. Límite: 1 reporte por dispositivo y parroquia cada 15 minutos.
-
-### Señal (consulta, no tabla)
-"Posible corte en {parroquia}" cuando hay **3 o más dispositivos distintos** con `sin_luz` en los últimos 30 minutos y menos `volvio` que `sin_luz`. Se muestra separado de los avisos oficiales.
-
-### `suscripcion`
-| Campo | Tipo | Nota |
-|---|---|---|
-| id | TEXT PK | ULID |
-| canal | TEXT CHECK IN (`webpush`, `telegram`) | |
-| destino | TEXT | Endpoint de Web Push o chat de Telegram, cifrado con AES-GCM (clave en variable de entorno) |
-| parroquia_dpa | TEXT | |
-| creado_en | INTEGER | |
-
-Darse de baja borra la fila. No se guarda nombre ni teléfono.
-
-## Archivos publicados (GitHub Pages)
+## Archivos publicados
 
 | Archivo | Contenido |
 |---|---|
-| `avisos.geojson` | Avisos de los próximos 7 días con geometría de sus sectores |
-| `parroquias/{dpa}.json` | Avisos por parroquia |
-| `parroquias/{dpa}.ics` | Calendario para suscribirse desde el teléfono |
-| `historico/{aaaa-mm}.parquet` | Archivo abierto de avisos |
-| `fuentes.json` | Cada documento con su URL oficial, hash y hora de lectura |
+| `datos/avisos.json` | Lo que usa la web: cortes vigentes y recientes, avisos sin hora y empresas |
+| `datos/avisos.csv` | Todos los cortes leídos, para una hoja de cálculo |
+| `datos/avisos.geojson` | Los cortes que vienen, con la forma de sus cantones |
+| `datos/cantones.json` | Los 222 cantones con sus empresas y parroquias |
+| `datos/mapa.json` | El mapa ya dibujado, simplificado para pantalla |
+| `datos/cantones/{dpa}.json` | Los cortes de un cantón, para usarlos desde otro programa |
+| `datos/calendarios/{dpa}.ics` | El calendario de un cantón |
+
+Cada evento del calendario tiene un identificador fijo: si el corte cambia o se retira, el teléfono
+actualiza el mismo evento en vez de crear otro.

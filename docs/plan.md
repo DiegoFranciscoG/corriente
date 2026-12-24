@@ -1,78 +1,51 @@
 # Plan de corriente
 
-Mapa y alertas de cortes de luz en Ecuador: avisos oficiales de las distribuidoras más reportes anónimos de la gente, en un solo lugar y con datos abiertos.
+Que cualquier persona del Ecuador sepa, en unos segundos, si la empresa eléctrica anunció un corte en su
+calle. Y que sepa cuándo esa respuesta no se puede dar.
 
-## Arquitectura
+## El recorrido
 
-```
-GitHub Actions (cada 3 h)
-  └─ recolector (Go)
-       ├─ lee la página del MAE y las fuentes de cada distribuidora
-       ├─ descarga PDF nuevos (hash SHA-256)
-       ├─ extrae filas con la plantilla ZONA / SECTORES / TIPO / HORARIO
-       ├─ respaldo opcional: extracción con un modelo de lenguaje (local o por API, clave en variable de entorno)
-       ├─ ubica sectores con PostGIS + pg_trgm
-       └─ publica GeoJSON, JSON, ICS y Parquet en GitHub Pages
-
-Cloudflare (plan gratis, gestionado con Terraform)
-  ├─ Worker "reportes" (TypeScript) + D1: reportes ciudadanos, señal por parroquia
-  ├─ Turnstile: verificación humana sin captcha molesto
-  └─ Worker "alertas": Web Push y bot de Telegram
-
-web (React + Vite, PWA)
-  ├─ mapa con MapLibre GL y teselas libres
-  ├─ buscador de parroquia y barrio
-  ├─ botón "me quedé sin luz" / "ya volvió"
-  └─ suscripción a alertas y calendario
-```
+1. Alguien oye que «van a cortar la luz» y abre la página en el teléfono.
+2. Escribe su calle, su parroquia o su cantón, o usa su ubicación.
+3. Ve el día, la hora y cuánto dura. El edificio se apaga en esas horas.
+4. Decide: carga el teléfono, no abre la refrigeradora, abre la tienda más tarde.
+5. Lo manda al grupo del barrio y se suscribe al calendario de su cantón para no volver a preguntar.
 
 ## Estructura del repositorio
 
 ```
 corriente/
-├─ recolector/        Go 1.26: cmd/recolector, internal/{mae,pdf,plantilla,geo,publicar}
-├─ db/                migraciones SQL (PostGIS, pg_trgm, unaccent) y datos semilla
-├─ reportes/          Worker TypeScript + D1
-├─ web/               React + Vite + MapLibre
-├─ infra/             Terraform (proveedor Cloudflare)
-├─ docs/              investigacion.md, modelo-datos.md, plan.md, img/
-├─ docker-compose.yml PostgreSQL + PostGIS, recolector, web
-└─ .github/workflows/ ci.yml, recolectar.yml
+├─ recolector/        Go: cmd/recolector e internal/{sitios,ficha,pagina,pdf,plantilla,red,almacen,publicar,ics,…}
+├─ db/migraciones/    esquema PostGIS y funciones para ubicar sectores
+├─ datos/territorio/  cantones, parroquias, empresas y áreas de servicio
+├─ web/               React + Vite; e2e/ con Playwright
+├─ arte/              el edificio de la portada, en Blender
+├─ herramientas/      programas para preparar datos
+├─ docs/              investigación, modelo de datos, plan y capturas
+└─ .github/workflows/ ci.yml (pruebas) y recolectar.yml (cada tres horas)
 ```
 
-## Primera versión (3 semanas)
+## Diseño
 
-**Semana 1: datos**
-- Recolector en Go: página del MAE, descarga y hash de PDF.
-- Lector de la plantilla con pruebas sobre PDF reales guardados como casos de prueba.
-- Esquema PostGIS y carga de parroquias de Azuay, Cañar y Morona Santiago; barrios de Cuenca desde OpenStreetMap.
+- **La idea:** un edificio de bloque a medio pintar, con varillas en la terraza, ropa tendida y tanque de
+  agua. Tiene 24 ventanas, una por hora. La respuesta se ve antes de leerla.
+- **Colores:** cielo de las seis de la tarde (`#14243c` a `#cf8f7b`), pared turquesa pintada con cal
+  (`#a9d5c6`), concreto (`#d3cfc6`), zócalo (`#521812`) y la luz de un foco (`#ffb950`). El ámbar significa
+  siempre «prendido».
+- **Letras:** Truculenta para títulos y horas, Chivo para leer. Las dos son de Omnibus-Type, una fundición
+  argentina.
+- **Movimiento:** uno solo, las ventanas que se apagan. Se quita si la persona pidió menos movimiento.
 
-**Semana 2: mapa**
-- Publicación de GeoJSON, JSON por parroquia e ICS.
-- Web en React con mapa, buscador y detalle del aviso con enlace al PDF oficial.
+## Hecho
 
-**Semana 3: la gente**
-- Worker de reportes con D1 y Turnstile; señal "posible corte".
-- Alertas por Web Push y Telegram.
-- Terraform, capturas, README completo.
+- Lector de la plantilla PDF del Ministerio y de los cronogramas de Centrosur.
+- Lectura de 21 páginas de 18 empresas y del Ministerio cada tres horas, con historia de cada intento.
+- Ubicación de sectores, avisos repetidos y avisos retirados.
+- Web, mapa, 222 calendarios y datos abiertos.
 
-Después: resto de distribuidoras del MAE, CNEL por unidad de negocio y archivo histórico.
+## Después
 
-## Calidad y seguridad
-
-- Pruebas: `go test` con casos reales, Vitest en web y Worker, Playwright para el flujo principal, pruebas de las migraciones con Testcontainers.
-- CI: gitleaks, Trivy, golangci-lint, `terraform validate` y tflint.
-- Sin secretos en el repo: `.env.example` y variables de entorno.
-- Cumple el kit de seguridad del portafolio: sin firma de herramientas en commits, docs de investigación y modelo de datos, docker-compose y capturas.
-
-## Decisiones tomadas
-
-- Nombre: corriente.
-- Región piloto: Azuay, Cañar y Morona Santiago (Centrosur), porque es donde vives y donde se puede verificar en persona.
-- Licencias: código MIT; datos derivados de OpenStreetMap con ODbL y atribución.
-- Todo en planes gratuitos: GitHub Pages, GitHub Actions y Cloudflare. Nada se paga.
-
-## Pendiente de tu lado
-
-- Crear el repo vacío `corriente` en GitHub cuando lo digas (desde aquí no se pueden crear repos).
-- Opcional: guardar 2 o 3 PDF del MAE en tu PC para usarlos como casos de prueba, porque desde aquí no se puede descargar de ese sitio. Si no, se toman en el primer run de GitHub Actions.
+- **Reportes de vecinos** («me quedé sin luz», «ya volvió») y **alertas al teléfono.** Necesitan un servidor
+  que reciba datos de la gente, con verificación contra abusos y sin guardar quién reporta.
+- **Puntualidad de cada empresa** cuando haya meses de historia: con cuánta anticipación avisa y cuántas
+  veces cambia lo que anunció.

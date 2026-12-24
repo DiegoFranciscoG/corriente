@@ -5,19 +5,28 @@ No abras un issue público. Escríbeme por GitHub (perfil DiegoFranciscoG) con l
 reproducir el problema. Respondo en un máximo de 7 días.
 
 ## Modelo de amenazas
-corriente lee documentos públicos y, desde la semana 3, recibirá reportes anónimos. Protege contra:
-- **Documentos maliciosos:** solo descarga `https` del mismo sitio oficial, con límite de 20 MB, y
-  verifica la firma `%PDF-` antes de abrirlo con `pdftotext` (con tiempo máximo de 60 s).
+corriente lee páginas públicas y publica archivos estáticos. No tiene cuentas, formularios ni servidor que
+reciba datos de la gente. Protege contra:
+- **Páginas y documentos maliciosos:** solo descarga `https` del mismo sitio oficial, con límite de 20 MB;
+  verifica la firma `%PDF-` antes de abrir un PDF y le da un tiempo máximo a `pdftotext`. El texto leído se
+  muestra siempre como texto, nunca como HTML.
 - **Abuso de los sitios oficiales:** se identifica con su agente de usuario, respeta `robots.txt`
-  (RFC 9309) y espera 2 s entre peticiones al mismo sitio.
-- **Avisos falsos o mal leídos:** cada aviso guarda el hash SHA-256 del PDF del que salió; las filas
-  dudosas quedan pendientes de revisión y nunca se publican; la base rechaza horarios imposibles.
+  (RFC 9309), espera 2 s entre peticiones al mismo sitio y no rodea comprobaciones ni bloqueos.
+- **Avisos falsos o mal leídos:** cada corte enlaza a su original y guarda su huella SHA-256; lo dudoso no
+  se publica como corte; la base rechaza horarios imposibles.
 - **Inyección SQL:** todas las consultas son parametrizadas.
+
+## Datos personales
+- Algunas empresas publican nombres y cuentas de clientes. Esas páginas no se abren, y los nombres que
+  aparecen en títulos o motivos se borran antes de guardar.
+- La web no usa cookies, analítica ni servicios de terceros. La ubicación se compara con el mapa dentro del
+  teléfono y no se envía. El cantón elegido se recuerda solo en ese navegador.
 
 ## Prácticas aplicadas
 - Sin secretos en el repositorio: `.env.example` y variables de entorno; gitleaks en cada push.
-- Docker multi-stage, usuario sin privilegios (uid 10001); en Compose, sistema de archivos de solo
-  lectura, sin capacidades y `no-new-privileges`. Trivy en CI.
-- Base expuesta solo en `127.0.0.1`.
-- Privacidad de los reportes (semana 3): sin nombre, teléfono, cédula ni ubicación exacta; solo
-  parroquia, estado y hora. Ver `docs/modelo-datos.md`.
+- Política de contenido (CSP) que solo permite archivos del mismo sitio.
+- GitHub Actions con permisos de solo lectura; escribir en la rama `datos` y publicar en Pages se permite
+  únicamente en el trabajo que lo hace. Los cambios propuestos por otros no ejecutan esos trabajos.
+- Docker multi-stage, usuarios sin privilegios, sistema de archivos de solo lectura, sin capacidades y
+  `no-new-privileges`. Trivy en CI y Dependabot cada semana.
+- La base se expone solo en `127.0.0.1`.

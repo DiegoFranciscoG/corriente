@@ -1,6 +1,6 @@
 # Investigación: cortes de luz en Ecuador
 
-Fecha de la investigación: 19 y 20 de diciembre de 2026. Cada dato lleva su fuente y fecha.
+Fecha de la investigación: 19, 20 y 24 de diciembre de 2026. Cada dato lleva su fuente y fecha.
 
 ## 1. El problema
 
@@ -11,62 +11,89 @@ Fecha de la investigación: 19 y 20 de diciembre de 2026. Cada dato lleva su fue
 - **Sin cronograma nacional.** No hay un cronograma nacional completo de cortes residenciales; cada distribuidora publica en sus propios canales (El Comercio, oct 2026).
 - **Apps que dejaron de funcionar.** La app Luz Ecuador quitó su sección de horarios porque CNEL dejó de publicarlos (App Store, versión 1.3.2).
 
-## 2. Cómo se publica hoy la información
+## 2. Cómo avisa cada empresa
 
-### Ministerio de Ambiente y Energía (MAE)
+Revisado página por página el 24 de diciembre de 2026.
 
-Página `ambienteyenergia.gob.ec/mantenimientoseedprogramados/` (revisada el 20 dic 2026):
-
-- Un bloque por distribuidora (CNEL, EEQ, ELEPCO, EEASA, Centrosur, EERSSA, CELEC), cada uno con un enlace a un **PDF**.
-- CNEL tiene una página aparte con **8 PDF**, uno por unidad de negocio (Guayas-Los Ríos, Guayaquil, El Oro, Los Ríos, Esmeraldas, Milagro, Manabí, Sucumbíos).
-- Los PDF comparten una plantilla con 4 columnas: `ZONA DE MANTENIMIENTO`, `SECTORES`, `TIPO DE TRABAJO`, `HORARIO`. La fecha va como título (`SÁBADO 17 DE OCTUBRE DE 2026`) y la provincia como separador.
-- El texto **sí se puede extraer** (no son imágenes escaneadas), pero el orden de lectura no respeta las filas: en el PDF de Centrosur, horas y sectores quedan mezclados y algunas filas no se pueden asignar con certeza.
-
-Ejemplos (texto tal como aparece):
-
-| Zona | Sectores | Tipo de trabajo | Horario |
+| Empresa | Página | Qué trae | Último aviso visto |
 |---|---|---|---|
-| SANGOLQUÍ | VÍA AMAGUAÑA, SAN JUAN, SAN LUIS | MANTENIMIENTO PERIÓDICO | 03:00 a 06:00 |
-| TUMBACO | TUMBACO, EL CHICHE - AV. OSWALDO GUAYASAMÍN | MANTENIMIENTO EMERGENTE | 03:00 a 06:00 |
-| (Morona Santiago) | La Delicia, Nuevo Triunfo, Plan Grande, … Sucúa, Huambi, Logroño | MANTENIMIENTO DE ESTRUCTURAS DE SOPORTE | 03:00 a 06:00 |
+| Eléctrica Ambato (EEASA) | eeasa.com.ec/trabajos-programados | Todos los avisos en una página, en texto: fecha, horario, sector y motivo | Cortes para el 26, 27 y 31 de diciembre |
+| Emelnorte | emelnorte.com/trabajos-programados | Una entrada por aviso: fechas, hora y sectores en texto. Algunas entradas son solo imágenes | Corte del 21 de diciembre |
+| Elecgalápagos | elecgalapagos.com.ec, una categoría por isla | Una entrada por aviso, en texto (`07H30 a 14H00`), a veces con dos horarios el mismo día | Publicado el 15 de diciembre |
+| Elepco (Cotopaxi) | elepcosa.com.ec/suspensiones | Calendario con fecha y hora en texto; los sectores van en una imagen | Corte del 19 de diciembre |
+| Eléctrica Azogues | eea.gob.ec/noticias | Sector y fecha en el título; hora en una imagen | Publicado el 23 de diciembre |
+| Centrosur | centrosur.gob.ec/suspensiones-programadas | Un PDF por día, incrustado en la página | 8 de julio de 2026 |
+| Eléctrica Quito | eeq.com.ec | Un PDF con la plantilla del Ministerio | 17 de octubre de 2026 |
+| CNEL EP | cnelep.gob.ec/trabajos-programados | Una pestaña por cada una de sus 11 unidades | Las que se abrieron decían «no contamos con Trabajos Programados» |
+| Eléctrica Riobamba | eersa.com.ec | Pide comprobar que el visitante es una persona | No se puede leer |
+| Eléctrica del Sur (Loja) | eerssa.gob.ec | Rechaza la lectura (error 403) | No se puede leer |
+| Ministerio de Ambiente y Energía | ambienteyenergia.gob.ec/mantenimientoseedprogramados | Un PDF por empresa | 17 de octubre de 2026 |
 
-### Centrosur (Azuay, Cañar, Morona Santiago)
+### Lo que se aprendió
 
-- Sitio web con sección de interrupciones programadas; en la crisis de 2023-2024 publicaba el cronograma en **PDF** y tenía búsqueda por sector, búsqueda personalizada y polígonos para industrias (El Mercurio, 27 oct 2023; Primicias, abr 2024).
-- También informa por Instagram, X y Facebook (@centrosurec), WhatsApp y la línea 136 (El Mercurio, 2023). Estos canales pueden haber cambiado.
+- **La página y las redes no dicen lo mismo.** El 24 de diciembre la pestaña de CNEL Sucumbíos decía que no
+  había trabajos y su cuenta de X anunciaba un corte en Shushufindi para el 28, de 03:00 a 06:00. Por eso
+  una empresa que nunca ha publicado un aviso legible no cuenta como «sin cortes», sino como «no se sabe».
+- **A veces se avisa con horas.** El aviso de San Cristóbal salió el 14 de diciembre a las 16:31 para un
+  corte de las 2:00 de esa madrugada.
+- **El mismo aviso sale dos veces.** Emelnorte publicó el corte del 21 de diciembre en Ayora el día 18 y lo
+  repitió el 21. Se cuenta una vez, con la primera fecha.
+- **Galápagos tiene otra hora** (UTC-6). Un aviso de Santa Cruz leído con la hora del continente estaría
+  corrido una hora.
+- **Hay datos personales en avisos públicos.** Algunas empresas escriben el nombre del cliente al que le
+  cambian el transformador, y una publica tablas con nombres y números de cuenta. No se guardan.
+- **Los sectores son texto libre.** Hay que separar las calles de los barrios, porque la calle Cuenca de
+  Ambato no es la ciudad de Cuenca.
 
-### CNEL EP
+### La plantilla del Ministerio
 
-- Consulta web por cuenta contrato, código único o cédula, con verificación humana; colapsó por demanda en abril de 2024 (Primicias, abr 2024).
+Los PDF comparten 4 columnas: `ZONA DE MANTENIMIENTO`, `SECTORES`, `TIPO DE TRABAJO`, `HORARIO`. La fecha
+va como título (`SÁBADO 17 DE OCTUBRE DE 2026`) y la provincia como separador. El texto se puede extraer,
+pero el orden de lectura no respeta las filas; por eso se usa la posición de cada bloque en la hoja.
 
 ## 3. Qué falta y qué hace corriente
 
 | Falta hoy | corriente |
 |---|---|
-| Avisos repartidos en ~15 PDF y redes | Un solo lugar, con enlace al PDF oficial de cada aviso |
-| Sectores en texto libre, sin mapa | Cada sector ubicado en su parroquia (INEC) y, si se puede, en su barrio (OpenStreetMap) |
-| Sin alertas | Calendario ICS y alertas por parroquia (notificación web y Telegram) |
-| Apagones sin aviso solo se saben por X | Reportes anónimos "me quedé sin luz / volvió" agregados por parroquia |
-| Sin datos históricos | Archivo abierto de avisos con huella (hash) del documento original |
+| Avisos repartidos en 20 empresas y sus redes | Un solo lugar, con enlace al aviso oficial |
+| Sectores en texto libre, sin buscador | Se busca por calle, barrio, parroquia o cantón |
+| Hay que acordarse de volver a mirar | Un calendario por cantón que se actualiza solo |
+| «No hay avisos» se confunde con «no hay cortes» | Se dice cuándo no se sabe, y por qué |
+| Sin datos históricos | Historia abierta de cada lectura, en la rama `datos` |
 
 ## 4. Fuentes de datos geográficos
 
-- **Parroquias (INEC):** capa "Parroquias del Ecuador" con códigos DPA de provincia, cantón y parroquia y polígonos; datos editados el 4 feb 2025. Nota: no trae las parroquias urbanas de las ciudades grandes, y los shapefile nacionales de DPA oficiales llegan hasta 2012. Hay que completar Cuenca, Quito y Guayaquil con otra fuente.
-- **Barrios y comunidades:** OpenStreetMap (licencia ODbL, exige atribución y compartir igual los datos derivados).
-- **Marco geoestadístico 2026 (INEC):** revisar para las parroquias urbanas.
+- **Cantones y parroquias:** Clasificador Geográfico Estadístico 2026 del INEC (24 provincias, 222 cantones,
+  1.257 parroquias), a través del paquete `ecuador-utils` 2.0.0 (MIT).
+- **Límites de los cantones:** repositorio `Ecuador-geoJSON` (MIT), simplificados sin abrir huecos entre
+  vecinos. La capa es anterior a 2013: La Concordia se movió a Santo Domingo.
+- **Barrios y comunidades:** OpenStreetMap (ODbL, exige atribución), una vez por semana.
+- **Área de cada empresa:** Banco Central del Ecuador, Apunte de Economía 31, cuadro 2 (datos del CONELEC);
+  para Emelnorte, la lista de sus agencias. Es por provincia: en las que comparten dos empresas, se
+  muestran las dos.
 
-## 5. Infraestructura gratuita
+## 5. Qué hacer mientras dura el corte
 
-- **Cloudflare D1, plan gratis:** 5 millones de filas leídas y 100.000 escritas por día, 5 GB (documentación de Cloudflare, consultada el 20 dic 2026). Alcanza para los reportes ciudadanos de una región.
-- **GitHub Actions + GitHub Pages:** recolección programada y publicación de archivos estáticos (mismo esquema que norte).
+Los tiempos son de los CDC de Estados Unidos (24 de noviembre de 2025): una refrigeradora cerrada conserva
+el frío 4 horas; un congelador lleno, 48; a medio llenar, 24. No se encontró una guía ecuatoriana con esos
+números.
 
-## 6. Riesgos
+## 6. Infraestructura gratuita
 
-1. **Cambio de formato** de los PDF o de la página del MAE. Mitigación: pruebas con documentos reales guardados, alerta cuando un PDF no se puede leer, extracción asistida por modelo como respaldo y cola de revisión manual.
-2. **Avisos equivocados.** corriente nunca reemplaza al aviso oficial: cada aviso muestra el enlace al PDF y la hora en que se leyó.
-3. **Reportes falsos.** Verificación humana de Cloudflare Turnstile, límite por dispositivo, señal solo con 3 o más reportes distintos en 30 minutos, y reportes que vencen en 6 horas.
-4. **Privacidad (LOPDP).** No se guarda nombre, teléfono, cédula ni ubicación exacta: solo parroquia, estado y hora. La IP se guarda como hash con sal que cambia cada día.
-5. **Acceso a las fuentes.** El sitio de Centrosur bloquea lectores automáticos en algunos momentos (robots.txt no disponible el 20 dic 2026). Se respeta robots.txt y se lee con poca frecuencia.
+GitHub Actions hace la lectura cada tres horas y GitHub Pages sirve la web y los datos. La base PostGIS vive
+solo durante la corrida; lo que hay que recordar se guarda como texto en la rama `datos`.
+
+## 7. Riesgos
+
+1. **Una empresa cambia su página.** Si ya no se reconoce el aviso, la lectura cuenta como fallida y la web
+   lo dice; nunca se toma como «sin cortes».
+2. **Un aviso mal leído.** Lo dudoso no se publica como corte: se enseña el enlace oficial. Cada corte
+   enlaza a su original.
+3. **Un sitio que no quiere programas.** Se respeta `robots.txt` y no se rodea ninguna comprobación.
+4. **La tarea programada se atrasa o se apaga.** La web dice cuándo fue la última lectura y avisa si tiene
+   más de 9 horas.
+5. **Alguien confía en «no hay corte».** Por eso solo se dice donde la empresa de verdad avisa, y se
+   recuerda que un daño imprevisto no se anuncia.
 
 ## Fuentes
 
@@ -76,9 +103,18 @@ Ejemplos (texto tal como aparece):
 - Primicias, 14 oct 2026: https://www.primicias.ec/economia/empresas-cortes-luz-siete-dias-electricidad-ecuador-134934/
 - El Comercio, oct 2026: https://www.elcomercio.com/actualidad/ecuador/empresas-electricas-no-dan-detalles-sobre-cronogramas-de-cortes-de-luz/
 - MAE, mantenimientos programados: https://www.ambienteyenergia.gob.ec/mantenimientoseedprogramados/
+- Eléctrica Ambato, trabajos programados: https://www.eeasa.com.ec/trabajos-programados/
+- Emelnorte, trabajos programados: https://www.emelnorte.com/trabajos-programados/
+- Elecgalápagos, mantenimientos programados: https://www.elecgalapagos.com.ec/category/mantenimiento-programado-santa-cruz/
+- Elepco, suspensiones: https://elepcosa.com.ec/suspensiones/
+- Eléctrica Azogues, noticias: https://www.eea.gob.ec/noticias/
+- Centrosur, suspensiones programadas: https://www.centrosur.gob.ec/suspensiones-programadas/
+- CNEL EP, trabajos programados: https://www.cnelep.gob.ec/trabajos-programados/
+- CNEL EP en X, corte en Shushufindi: https://x.com/CNEL_EP/status/2131482617924997202
+- CDC, comida después de una emergencia: https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html
 - MAE, unidades de negocio CNEL: https://www.ambienteyenergia.gob.ec/unidades-de-negocio-cnel-ep-2/
 - App Luz Ecuador: https://apps.apple.com/us/app/-/id6736867503
 - El Mercurio, 27 oct 2023: https://elmercurio.com.ec/?p=1053321
 - Primicias, abr 2024: https://primicias.ec/noticias/economia/horarios-cortes-luz-apagones-consultas-ecuador
-- Capa de parroquias (INEC): https://services7.arcgis.com/iFGeGXTAJXnjq0YN/ArcGIS/rest/services/Parroquias_del_Ecuador/FeatureServer/layers
-- Cloudflare D1, precios: https://developers.cloudflare.com/d1/platform/pricing/
+- Clasificador del INEC en ecuador-utils: https://www.npmjs.com/package/ecuador-utils
+- Límites de cantones: https://github.com/pabl-o-ce/Ecuador-geoJSON
