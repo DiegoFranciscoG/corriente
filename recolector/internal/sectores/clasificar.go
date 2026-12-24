@@ -20,6 +20,9 @@ var (
 	// Detalles técnicos que las empresas mezclan con los sectores.
 	reTecnico = regexp.MustCompile(`\b(?:desconexion|desconectara|seccionador|transformador(?:es)?|trafo|kva|voltios|alimentador|uso publico|propiedad privada|propiedad particular|persona particular|poste \d+)\b`)
 
+	// "PISQUER ALTO 1 TRANSFORMADOR": el sector sirve, la cuenta de equipos no.
+	reEquipos = regexp.MustCompile(`(?i)\s+\(?\d+\s+(?:transformador(?:es)?|usuarios?|clientes?|abonados?)\b.*$`)
+
 	reTramo = regexp.MustCompile(`(?i)(\bentre\s+[^,;]+?)\s+y\s+`)
 
 	reAdorno = regexp.MustCompile(`(?i)^(?:sectores\s+sin\s+servicio|clientes\s+del\s+sector|clientes\s+de(?:l| la)?|provincia\s*:\s*[^,;]+|sector(?:es)?)\s*:?\s*`)
@@ -37,7 +40,7 @@ func Clasificar(texto string) []Sector {
 	// "Bolívar entre Guayaquil y Quito" es un solo tramo: esa "y" no separa.
 	texto = reTramo.ReplaceAllString(reAdorno.ReplaceAllString(strings.TrimSpace(texto), ""), "$1"+juntos)
 	for _, s := range Separar(texto) {
-		s = strings.ReplaceAll(s, juntos, " y ")
+		s = reEquipos.ReplaceAllString(strings.ReplaceAll(s, juntos, " y "), "")
 		n := Normalizar(s)
 		switch {
 		case reVia.MatchString(n):

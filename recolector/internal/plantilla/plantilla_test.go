@@ -184,3 +184,13 @@ func TestEsProvincia(t *testing.T) {
 		t.Error("CUENCA es cantón, no provincia")
 	}
 }
+
+func TestUltimoDia(t *testing.T) {
+	b := []pdf.Bloque{{Texto: "Sábado, 17 de octubre de 2026"}, {Texto: "del 18 de octubre de 2026 al 20 de octubre de 2026"}, {Texto: "31 de febrero de 2027"}}
+	if d := UltimoDia(b); d.Format("2006-01-02") != "2026-10-20" {
+		t.Errorf("último día = %s", d)
+	}
+	if !UltimoDia(nil).IsZero() {
+		t.Error("sin fechas no hay último día")
+	}
+}

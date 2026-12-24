@@ -6,9 +6,12 @@ package sitios
 import (
 	"context"
 	"crypto/sha256"
+	"crypto/tls"
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"log/slog"
+	"net"
 	"net/url"
 	"strings"
 	"time"
@@ -76,6 +79,7 @@ func (l *Lector) Leer(ctx context.Context, f Fuente) aviso.Lectura {
 	r.Bien = err == nil
 	if err != nil {
 		r.Detalle = explicar(err)
+		slog.Warn("lectura con fallos", "fuente", f.Nombre, "error", err)
 	}
 	return r
 }
@@ -84,6 +88,8 @@ func (l *Lector) Leer(ctx context.Context, f Fuente) aviso.Lectura {
 func explicar(err error) string {
 	var p *errParcial
 	var estado *red.ErrEstado
+	var certificado *tls.CertificateVerificationError
+	var conexion net.Error
 	switch {
 	case errors.As(err, &p):
 		return p.Error()
@@ -91,7 +97,9 @@ func explicar(err error) string {
 		return "La empresa pide que los programas no lean esta página."
 	case errors.As(err, &estado):
 		return fmt.Sprintf("La página respondió con el error %d.", estado.Codigo)
-	case errors.Is(err, context.DeadlineExceeded):
+	case errors.As(err, &certificado):
+		return "El certificado de seguridad de la página no es válido."
+	case errors.Is(err, context.DeadlineExceeded), errors.As(err, &conexion) && conexion.Timeout():
 		return "La página tardó demasiado en responder."
 	case errors.Is(err, errCambio):
 		return "La página cambió y ya no se reconoce el aviso."

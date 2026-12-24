@@ -2,7 +2,10 @@ package sitios
 
 import (
 	"context"
+	"crypto/tls"
+	"crypto/x509"
 	"fmt"
+	"net"
 	"slices"
 	"strings"
 	"testing"
@@ -35,6 +38,11 @@ type sinPDF struct{ err error }
 
 func (s sinPDF) Bloques(context.Context, string) ([]pdf.Bloque, error)  { return nil, s.err }
 func (s sinPDF) Palabras(context.Context, string) ([]pdf.Bloque, error) { return nil, s.err }
+
+type conPDF []pdf.Bloque
+
+func (c conPDF) Bloques(context.Context, string) ([]pdf.Bloque, error)  { return c, nil }
+func (c conPDF) Palabras(context.Context, string) ([]pdf.Bloque, error) { return c, nil }
 
 func lector(t *testing.T, m memoria) (*Lector, *prueba.Red) {
 	t.Helper()
@@ -228,5 +236,40 @@ func TestMinisterio(t *testing.T) {
 	r := leer(t, l, "ministerio")
 	if !r.Bien || len(r.Documentos) != 1 || r.Documentos[0].Empresa != "CENTROSUR" {
 		t.Fatalf("lectura = %+v", r)
+	}
+}
+
+// El Ministerio deja puestos los cronogramas de hace meses.
+func TestMinisterioNoAbreLoDeOtrosMeses(t *testing.T) {
+	l, red := lector(t, memoria{})
+	base := "https://www.ambienteyenergia.gob.ec"
+	red.Paginas[base+"/mantenimientoseedprogramados/"] = []byte(`
+		<a href="/wp-content/uploads/2026/10/1-GUAYAQUIL.pdf">viejo</a>
+		<a href="/wp-content/uploads/2026/11/2-EL-ORO.pdf">del mes pasado</a>
+		<a href="/wp-content/uploads/2026/12/3-MANABI.pdf">nuevo</a>`)
+	red.Paginas[base+"/wp-content/uploads/2026/11/2-EL-ORO.pdf"] = []byte("%PDF-1.4")
+	red.Paginas[base+"/wp-content/uploads/2026/12/3-MANABI.pdf"] = []byte("%PDF-1.4")
+	l.PDF = conPDF{{Texto: "Viernes, 18 de diciembre de 2026"}}
+	r := leer(t, l, "ministerio")
+	if !r.Bien || len(r.Documentos) != 2 {
+		t.Fatalf("lectura = %+v", r)
+	}
+	for _, d := range r.Documentos {
+		if d.Para.Format("2006-01-02") != "2026-12-18" || len(d.Dudas) != 1 {
+			t.Errorf("aunque la tabla no se entienda, se sabe para qué día era: %+v", d)
+		}
+	}
+}
+
+func TestExplicarFallosDeConexion(t *testing.T) {
+	casos := map[string]error{
+		"El certificado de seguridad de la página no es válido.": fmt.Errorf("get: %w", &tls.CertificateVerificationError{Err: x509.UnknownAuthorityError{}}),
+		"La página tardó demasiado en responder.":                fmt.Errorf("get: %w", &net.OpError{Op: "dial", Err: context.DeadlineExceeded}),
+		"No se pudo abrir la página.":                            fmt.Errorf("get: %w", &net.OpError{Op: "dial", Err: fmt.Errorf("connection refused")}),
+	}
+	for quiere, err := range casos {
+		if got := explicar(err); got != quiere {
+			t.Errorf("explicar(%v) = %q, quería %q", err, got, quiere)
+		}
 	}
 }

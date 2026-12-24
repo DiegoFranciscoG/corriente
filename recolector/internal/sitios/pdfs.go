@@ -79,6 +79,9 @@ func (l *Lector) leerPDF(ctx context.Context, empresa, direccion string, forma f
 	} else {
 		var bloques []pdf.Bloque
 		if bloques, err = l.PDF.Bloques(ctx, f.Name()); err == nil {
+			// Aunque la tabla no se entienda, el día sirve para no enseñar como
+			// nuevo un cronograma que ya pasó.
+			doc.Para = plantilla.UltimoDia(bloques)
 			res, err = plantilla.Leer(bloques)
 		}
 	}
@@ -211,8 +214,8 @@ func ministerio(ctx context.Context, l *Lector, f Fuente) ([]aviso.Documento, er
 		if err != nil {
 			return docs, err
 		}
-		if conocida {
-			continue // el Ministerio sube un archivo con otro nombre cada vez
+		if conocida || l.deOtroMes(e.URL) {
+			continue // el Ministerio sube un archivo con otro nombre cada vez y deja los viejos
 		}
 		doc, err := l.leerPDF(ctx, e.Distribuidora, e.URL, formatoMinisterio)
 		if err != nil {
@@ -225,6 +228,19 @@ func ministerio(ctx context.Context, l *Lector, f Fuente) ([]aviso.Documento, er
 		return docs, parcial([]string{contar(fallos, "PDF no se pudo abrir", "PDF no se pudieron abrir")})
 	}
 	return docs, nil
+}
+
+var reCarpeta = regexp.MustCompile(`/uploads/(\d{4})/(\d{2})/`)
+
+// deOtroMes dice si el archivo se subió hace más de un mes. La carpeta lleva el
+// año y el mes; el cronograma es para esos mismos días.
+func (l *Lector) deOtroMes(direccion string) bool {
+	m := reCarpeta.FindStringSubmatch(direccion)
+	if m == nil {
+		return false
+	}
+	subido, err := time.ParseInLocation("2006-01", m[1]+"-"+m[2], plantilla.ZonaEcuador)
+	return err == nil && subido.AddDate(0, 2, 0).Before(l.Ahora())
 }
 
 func (l *Lector) enlacesMinisterio(ctx context.Context, indice string) ([]mae.Enlace, error) {

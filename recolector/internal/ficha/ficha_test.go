@@ -214,3 +214,19 @@ func TestLoDudosoNoSePublica(t *testing.T) {
 		t.Fatalf("cortes = %v, dudas = %v", cortes, dudas)
 	}
 }
+
+// Isabela escribe las calles en su propia línea, y a veces no cierra las comillas.
+func TestGalapagosCallesAparteYComillas(t *testing.T) {
+	c := leer(t, `
+Fecha: lunes 26 de octubre de 2026
+Horario: 08:00 a 12:00
+Sector: Barrio “Los Jelíes
+Calles: Miconia, Roca Unión y El Coral`, galapagos)
+	if len(c) != 1 {
+		t.Fatalf("cortes = %+v", c)
+	}
+	espera(t, c[0], "2026-10-26 08:00 -0600", "2026-10-26 12:00 -0600", "Barrio Los Jelíes; Calles Miconia, Roca Unión y El Coral")
+	if c[0].Motivo != "" {
+		t.Errorf("las calles no son el motivo: %q", c[0].Motivo)
+	}
+}

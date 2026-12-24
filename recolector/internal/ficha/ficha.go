@@ -41,7 +41,7 @@ const (
 	motivo
 )
 
-const etiquetas = `fechas?|horas?|horarios?|sector(?:es)?(?:\s+afectad[oa]s?)?|instituci(?:ones|[oó]n)\s+afectadas?|trabajos?\s+a\s+(?:realizar|ejecutar)|motivos?`
+const etiquetas = `fechas?|horas?|horarios?|sector(?:es)?(?:\s+afectad[oa]s?)?|calles|instituci(?:ones|[oó]n)\s+afectadas?|trabajos?\s+a\s+(?:realizar|ejecutar)|motivos?`
 
 var (
 	reEtiqueta = regexp.MustCompile(`(?i)^[^\p{L}\d]*(` + etiquetas + `)\s*:\s*(.*)$`)
@@ -123,6 +123,9 @@ func (l *lector) linea(s string) {
 		}
 		l.b.hora, l.ultimo = valor, hora
 	case sector:
+		if strings.HasPrefix(sectores.Normalizar(m[1]), "calles") {
+			valor = "Calles " + valor // así se sabe que lo que sigue son vías
+		}
 		l.b.sectores, l.ultimo = juntar(l.b.sectores, valor), sector
 	case motivo:
 		if l.b.fecha == "" {
@@ -158,7 +161,7 @@ func tipo(etiqueta string) campo {
 		return fecha
 	case strings.HasPrefix(n, "hora"):
 		return hora
-	case strings.HasPrefix(n, "sector"):
+	case strings.HasPrefix(n, "sector"), strings.HasPrefix(n, "calles"):
 		return sector
 	case strings.HasPrefix(n, "institucion"):
 		return instituciones
@@ -212,15 +215,15 @@ func unir(partes ...string) string {
 }
 
 func limpiar(s string) string {
-	// Algunas empresas escriben con dibujos: relojes, alfileres, señales.
+	// Algunas empresas escriben con dibujos: relojes, alfileres, señales. Las
+	// comillas también sobran, y a veces falta la que cierra.
 	s = strings.Map(func(r rune) rune {
-		if r != '°' && unicode.In(r, unicode.So, unicode.Sk, unicode.Cf, unicode.Mn) {
+		if strings.ContainsRune(`"“”«»`, r) || r != '°' && unicode.In(r, unicode.So, unicode.Sk, unicode.Cf, unicode.Mn) {
 			return -1
 		}
 		return r
 	}, norm.NFC.String(s))
-	s = strings.Trim(strings.Join(strings.Fields(s), " "), " .,;:")
-	return strings.Trim(s, `"“”«»`)
+	return strings.Trim(strings.Join(strings.Fields(s), " "), " .,;:")
 }
 
 // --- Fechas ---

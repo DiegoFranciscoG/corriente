@@ -316,6 +316,19 @@ func fechaDe(s string) (time.Time, bool) {
 	return f, true
 }
 
+// UltimoDia devuelve la fecha más tardía escrita en el documento, o cero.
+func UltimoDia(bloques []pdf.Bloque) time.Time {
+	var ultimo time.Time
+	for _, b := range bloques {
+		for _, s := range reFecha.FindAllString(b.Texto, -1) {
+			if f, ok := fechaDe(s); ok && f.After(ultimo) {
+				ultimo = f
+			}
+		}
+	}
+	return ultimo
+}
+
 // Rango convierte "03:00 a 06:00" en inicio y fin del día dado. Si el fin no es
 // posterior al inicio, el corte cruza la medianoche.
 func Rango(fecha time.Time, horario string) (time.Time, time.Time, error) {

@@ -26,6 +26,11 @@ func TestClasificar(t *testing.T) {
 		"AYORA, CALLE QUITO Y AV. DEL EJERCITO, SE DESCONECTARÁ UN TRANSFORMADOR PRIVADO (37,5KVA) DE USO PUBLICO":                    "AYORA | vía:CALLE QUITO | vía:AV. DEL EJERCITO",
 		"San José de Ayora, desconexión de seccionador 1S100T en poste 21306":                                                         "San José de Ayora",
 		"CLIENTES DEL SECTOR CALLE ANTONIO VALLEJO VIA AL CEMENTERIO":                                                                 "vía:CALLE ANTONIO VALLEJO VIA AL CEMENTERIO",
+		"GRANJA SALINAS (1 USUARIO – 50 KVA)":                                                                                         "GRANJA SALINAS",
+		"PISQUER ALTO 1 TRANSFORMADOR":                                                                                                "PISQUER ALTO",
+		"Granja Salinas (1 Usuario), Cascajo":                                                                                         "Granja Salinas | Cascajo",
+		"Barrio Central (Poza, Iguana Crossing), El Cura":                                                                             "Barrio Central (Poza, Iguana Crossing) | El Cura",
+		"Barrio Los Jelíes; Calles Miconia, Roca Unión y El Coral":                                                                    "Barrio Los Jelíes | vía:Calles Miconia | vía:Roca Unión | vía:El Coral",
 	}
 	for texto, quiere := range casos {
 		if got := forma(Clasificar(texto)); got != quiere {
