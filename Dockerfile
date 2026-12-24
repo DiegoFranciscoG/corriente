@@ -1,5 +1,5 @@
 # Recolector de corriente: programa en Go y pdftotext (poppler-utils).
-FROM golang:1.26-trixie AS compilar
+FROM golang:1.27-trixie AS compilar
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
