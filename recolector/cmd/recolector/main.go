@@ -1,17 +1,15 @@
-// Comando recolector: descubre, descarga y lee los avisos de cortes de luz
-// publicados por el Ministerio de Ambiente y Energía, y carga la geografía
-// que se usa para ubicarlos.
+// Comando recolector: lee los cortes de luz que anuncian las empresas eléctricas
+// del Ecuador, los ubica en su cantón y publica datos y calendarios.
 //
 // Uso:
 //
-//	recolector migrar
-//	recolector leer --pdf aviso.pdf
-//	recolector descubrir [--indice URL]
-//	recolector recolectar [--indice URL] [--solo CENTROSUR,EEQ]
-//	recolector descargar-parroquias --provincias 01,03,14 --salida parroquias.geojson
-//	recolector descargar-lugares --iso EC-A,EC-F,EC-S --salida lugares.json
-//	recolector cargar-parroquias --archivo parroquias.geojson
-//	recolector cargar-lugares --archivo lugares.json
+//	recolector fuentes                                  páginas que se visitan
+//	recolector actualizar --estado estado --salida datos    una corrida completa
+//	recolector descargar-lugares --salida lugares.json  barrios de OpenStreetMap
+//	recolector leer --pdf aviso.pdf                     un PDF, sin base de datos
+//
+// `actualizar` junta los pasos que también se pueden correr por separado:
+// migrar, cargar-lugares, restaurar, recolectar, exportar y publicar.
 //
 // La base se toma de la variable CORRIENTE_DB_URL.
 package main
@@ -27,23 +25,28 @@ import (
 	"net/url"
 	"os"
 	"os/signal"
-	"path/filepath"
 	"strings"
 	"syscall"
+	"time"
 
 	"github.com/DiegoFranciscoG/corriente/recolector/internal/almacen"
 	"github.com/DiegoFranciscoG/corriente/recolector/internal/geo"
-	"github.com/DiegoFranciscoG/corriente/recolector/internal/mae"
 	"github.com/DiegoFranciscoG/corriente/recolector/internal/pdf"
 	"github.com/DiegoFranciscoG/corriente/recolector/internal/plantilla"
+	"github.com/DiegoFranciscoG/corriente/recolector/internal/publicar"
 	"github.com/DiegoFranciscoG/corriente/recolector/internal/red"
+	"github.com/DiegoFranciscoG/corriente/recolector/internal/sitios"
+	"github.com/DiegoFranciscoG/corriente/recolector/internal/territorio"
 )
 
 const (
-	indiceMAE   = "https://www.ambienteyenergia.gob.ec/mantenimientoseedprogramados/"
-	capaINEC    = "https://services7.arcgis.com/iFGeGXTAJXnjq0YN/ArcGIS/rest/services/Parroquias_del_Ecuador/FeatureServer/0/query"
 	apiOverpass = "https://overpass-api.de/api/interpreter"
+	// Provincias de las empresas que escriben sus avisos como texto o PDF.
+	provinciasOSM = "EC-A,EC-C,EC-F,EC-I,EC-N,EC-P,EC-S,EC-T,EC-W,EC-X,EC-Y"
 )
+
+// errNadaLeido indica que ninguna fuente respondió: la corrida debe verse en rojo.
+var errNadaLeido = errors.New("ninguna fuente se pudo leer")
 
 func main() {
 	slog.SetDefault(slog.New(slog.NewJSONHandler(os.Stderr, nil)))
@@ -55,31 +58,33 @@ func main() {
 	}
 }
 
+type opciones struct {
+	pdf, solo, iso, archivo, salida, estado string
+}
+
 func ejecutar(ctx context.Context, args []string, salida io.Writer) error {
 	if len(args) == 0 {
-		return errors.New("falta el comando: migrar, leer, descubrir, recolectar, descargar-parroquias, descargar-lugares, cargar-parroquias o cargar-lugares")
+		return errors.New("falta el comando: fuentes, actualizar, leer, descargar-lugares, migrar, cargar-lugares, restaurar, recolectar, exportar o publicar")
 	}
 	comando, resto := args[0], args[1:]
+	var o opciones
 	fs := flag.NewFlagSet(comando, flag.ContinueOnError)
-	var (
-		archivoPDF = fs.String("pdf", "", "PDF a leer")
-		indice     = fs.String("indice", indiceMAE, "página del MAE con los mantenimientos")
-		solo       = fs.String("solo", "", "códigos de distribuidora separados por coma (vacío = todas)")
-		provs      = fs.String("provincias", "01,03,14", "códigos DPA de provincia (Azuay, Cañar, Morona Santiago)")
-		iso        = fs.String("iso", "EC-A,EC-F,EC-S", "códigos ISO 3166-2 de provincia para OpenStreetMap")
-		archivo    = fs.String("archivo", "", "archivo de entrada")
-		destino    = fs.String("salida", "", "archivo de salida")
-	)
+	fs.StringVar(&o.pdf, "pdf", "", "PDF a leer")
+	fs.StringVar(&o.solo, "solo", "", "nombres de fuentes separados por coma (vacío = todas)")
+	fs.StringVar(&o.iso, "iso", provinciasOSM, "códigos ISO 3166-2 de provincia para OpenStreetMap")
+	fs.StringVar(&o.archivo, "archivo", "", "archivo de lugares de OpenStreetMap")
+	fs.StringVar(&o.salida, "salida", "", "archivo o carpeta de salida")
+	fs.StringVar(&o.estado, "estado", "", "carpeta con lo leído en corridas anteriores")
 	if err := fs.Parse(resto); err != nil {
 		return err
 	}
 
 	switch comando {
 	case "leer":
-		if *archivoPDF == "" {
+		if o.pdf == "" {
 			return errors.New("indica --pdf")
 		}
-		bloques, err := pdf.Extraer(ctx, *archivoPDF)
+		bloques, err := pdf.Extraer(ctx, o.pdf)
 		if err != nil {
 			return err
 		}
@@ -89,23 +94,25 @@ func ejecutar(ctx context.Context, args []string, salida io.Writer) error {
 		}
 		return escribirJSON(salida, res)
 
-	case "descubrir":
-		enlaces, err := descubrir(ctx, red.Nuevo(), *indice)
-		if err != nil {
-			return err
+	case "fuentes":
+		for _, f := range sitios.Fuentes() {
+			if _, err := fmt.Fprintf(salida, "%-26s %-10s %s\n", f.Nombre, f.Empresa, f.URL); err != nil {
+				return err
+			}
 		}
-		return escribirJSON(salida, enlaces)
-
-	case "descargar-parroquias":
-		return descargarParroquias(ctx, red.Nuevo(), strings.Split(*provs, ","), *destino)
+		return nil
 
 	case "descargar-lugares":
-		u := apiOverpass + "?data=" + url.QueryEscape(geo.ConsultaOverpass(strings.Split(*iso, ",")))
-		d, err := red.Nuevo().Obtener(ctx, u)
+		if o.salida == "" {
+			return errors.New("indica --salida")
+		}
+		c := red.Nuevo()
+		c.HTTP.Timeout = 4 * time.Minute
+		d, err := c.Obtener(ctx, apiOverpass+"?data="+url.QueryEscape(geo.ConsultaOverpass(strings.Split(o.iso, ","))))
 		if err != nil {
 			return err
 		}
-		return guardar(*destino, d.Datos)
+		return os.WriteFile(o.salida, d.Datos, 0o644)
 	}
 
 	dsn := os.Getenv("CORRIENTE_DB_URL")
@@ -117,247 +124,168 @@ func ejecutar(ctx context.Context, args []string, salida io.Writer) error {
 		return err
 	}
 	defer a.Cerrar()
+	return conBase(ctx, a, comando, o, salida)
+}
 
+func conBase(ctx context.Context, a *almacen.Almacen, comando string, o opciones, salida io.Writer) error {
 	switch comando {
 	case "migrar":
-		aplicadas, err := a.Migrar(ctx)
-		if err != nil {
-			return err
-		}
-		return escribirJSON(salida, map[string]any{"aplicadas": aplicadas})
-
-	case "recolectar":
-		if _, err := a.Migrar(ctx); err != nil {
-			return err
-		}
-		resumen, err := recolectar(ctx, a, red.Nuevo(), *indice, filtro(*solo))
-		if errJSON := escribirJSON(salida, resumen); errJSON != nil {
-			return errJSON
-		}
-		return err
-
-	case "cargar-parroquias":
-		f, err := abrirArchivo(*archivo)
-		if err != nil {
-			return err
-		}
-		defer func() { _ = f.Close() }()
-		divs, err := geo.LeerParroquias(f)
-		if err != nil {
-			return err
-		}
-		n, err := a.CargarDivisiones(ctx, divs)
-		if err != nil {
-			return err
-		}
-		return escribirJSON(salida, map[string]int{"divisiones": n})
-
+		return migrar(ctx, a)
 	case "cargar-lugares":
-		f, err := abrirArchivo(*archivo)
-		if err != nil {
+		return cargarLugares(ctx, a, o.archivo)
+	case "restaurar":
+		return restaurar(ctx, a, o.estado)
+	case "recolectar":
+		if err := migrar(ctx, a); err != nil {
 			return err
 		}
-		defer func() { _ = f.Close() }()
-		lugares, err := geo.LeerLugaresOSM(f)
-		if err != nil {
-			return err
+		return recolectar(ctx, a, red.Nuevo(), o.solo, salida)
+	case "exportar":
+		if o.estado == "" {
+			return errors.New("indica --estado")
 		}
-		n, err := a.CargarLugares(ctx, lugares)
-		if err != nil {
-			return err
-		}
-		return escribirJSON(salida, map[string]int{"lugares": n})
+		return a.Exportar(ctx, o.estado)
+	case "publicar":
+		return publicarDatos(ctx, a, o.salida)
+	case "actualizar":
+		return actualizar(ctx, a, red.Nuevo(), o, salida)
 	}
 	return fmt.Errorf("comando desconocido: %q", comando)
 }
 
-func descubrir(ctx context.Context, c *red.Cliente, indice string) ([]mae.Enlace, error) {
-	base, err := url.Parse(indice)
-	if err != nil {
-		return nil, err
+// actualizar es la corrida completa. Aunque fallen fuentes, guarda y publica lo
+// que se pudo: la página tiene que poder decir qué falló.
+func actualizar(ctx context.Context, a *almacen.Almacen, c sitios.Red, o opciones, salida io.Writer) error {
+	if err := migrar(ctx, a); err != nil {
+		return err
 	}
-	d, err := c.Obtener(ctx, indice)
-	if err != nil {
-		return nil, err
-	}
-	enlaces, err := mae.Descubrir(strings.NewReader(string(d.Datos)), base)
-	if err != nil {
-		return nil, err
-	}
-	var todos []mae.Enlace
-	for _, e := range enlaces {
-		if !e.Pagina {
-			todos = append(todos, e)
-			continue
-		}
-		// Páginas intermedias (CNEL): un nivel más, nunca más profundo.
-		sub, err := c.Obtener(ctx, e.URL)
-		if err != nil {
-			slog.Warn("no se pudo leer la página intermedia", "url", e.URL, "error", err)
-			continue
-		}
-		u, _ := url.Parse(e.URL)
-		hijos, err := mae.Descubrir(strings.NewReader(string(sub.Datos)), u)
-		if err != nil {
-			return nil, err
-		}
-		for _, h := range hijos {
-			if !h.Pagina {
-				todos = append(todos, h)
-			}
+	if o.archivo != "" {
+		// Los lugares de OpenStreetMap ayudan a ubicar, pero no son indispensables.
+		if err := cargarLugares(ctx, a, o.archivo); err != nil {
+			slog.Warn("sin lugares de OpenStreetMap", "error", err)
 		}
 	}
-	return todos, nil
+	if err := restaurar(ctx, a, o.estado); err != nil {
+		return err
+	}
+	errLectura := recolectar(ctx, a, c, o.solo, salida)
+	if errLectura != nil && !errors.Is(errLectura, errNadaLeido) {
+		return errLectura
+	}
+	if o.estado != "" {
+		if err := a.Exportar(ctx, o.estado); err != nil {
+			return err
+		}
+	}
+	if err := publicarDatos(ctx, a, o.salida); err != nil {
+		return err
+	}
+	return errLectura
 }
 
-// ResumenRecoleccion es lo que imprime `recolectar`.
-type ResumenRecoleccion struct {
-	Enlaces    int               `json:"enlaces"`
-	Nuevos     int               `json:"documentos_nuevos"`
-	Conocidos  int               `json:"documentos_conocidos"`
-	Errores    []string          `json:"errores,omitempty"`
-	Documentos []almacen.Resumen `json:"documentos,omitempty"`
+func migrar(ctx context.Context, a *almacen.Almacen) error {
+	aplicadas, err := a.Migrar(ctx)
+	if err != nil {
+		return err
+	}
+	t, err := territorio.Leer()
+	if err != nil {
+		return err
+	}
+	if err := a.CargarTerritorio(ctx, t); err != nil {
+		return err
+	}
+	slog.Info("base lista", "migraciones", len(aplicadas), "divisiones", len(t.Divisiones), "empresas", len(t.Empresas))
+	return nil
 }
 
-func recolectar(ctx context.Context, a *almacen.Almacen, c *red.Cliente, indice string, solo map[string]bool) (ResumenRecoleccion, error) {
-	var r ResumenRecoleccion
-	enlaces, err := descubrir(ctx, c, indice)
-	if err != nil {
-		return r, err
+func cargarLugares(ctx context.Context, a *almacen.Almacen, archivo string) error {
+	if archivo == "" {
+		return errors.New("indica --archivo")
 	}
-	dir, err := os.MkdirTemp("", "corriente-")
-	if err != nil {
-		return r, err
-	}
-	defer func() { _ = os.RemoveAll(dir) }()
-
-	for _, e := range enlaces {
-		if len(solo) > 0 && !solo[e.Distribuidora] {
-			continue
-		}
-		r.Enlaces++
-		if err := procesarEnlace(ctx, a, c, e, dir, &r); err != nil {
-			slog.Warn("documento con error", "url", e.URL, "error", err)
-			r.Errores = append(r.Errores, fmt.Sprintf("%s: %v", e.URL, err))
-		}
-	}
-	if r.Enlaces > 0 && len(r.Errores) == r.Enlaces {
-		return r, errors.New("ningún documento se pudo procesar")
-	}
-	return r, nil
-}
-
-func procesarEnlace(ctx context.Context, a *almacen.Almacen, c *red.Cliente, e mae.Enlace, dir string, r *ResumenRecoleccion) error {
-	fuente, err := a.GuardarFuente(ctx, e.Distribuidora, e.URL, "pdf")
+	f, err := os.Open(archivo)
 	if err != nil {
 		return err
 	}
-	d, err := c.Obtener(ctx, e.URL)
+	defer func() { _ = f.Close() }()
+	lugares, err := geo.LeerLugaresOSM(f)
 	if err != nil {
 		return err
 	}
-	conocido, err := a.DocumentoConocido(ctx, d.SHA256)
-	if err != nil {
-		return err
-	}
-	if conocido {
-		r.Conocidos++
-		return nil
-	}
-	if !strings.HasPrefix(string(d.Datos), "%PDF-") {
-		return fmt.Errorf("no es un PDF (tipo %q)", d.Tipo)
-	}
-	ruta := filepath.Join(dir, d.SHA256+".pdf")
-	if err := os.WriteFile(ruta, d.Datos, 0o600); err != nil {
-		return err
-	}
-	doc := almacen.Documento{FuenteID: fuente, Distribuidora: e.Distribuidora, URL: e.URL, SHA256: d.SHA256, Bytes: len(d.Datos)}
-	bloques, err := pdf.Extraer(ctx, ruta)
-	if err == nil {
-		textos := make([]string, len(bloques))
-		for i, b := range bloques {
-			textos[i] = b.Texto
-		}
-		doc.Texto = strings.Join(textos, "\n")
-		doc.Resultado, err = plantilla.Leer(bloques)
-	}
-	doc.ErrLectura = err
-	res, errGuardar := a.GuardarDocumento(ctx, doc)
-	if errGuardar != nil {
-		return errGuardar
-	}
-	r.Nuevos++
-	r.Documentos = append(r.Documentos, res)
+	n, err := a.CargarLugares(ctx, lugares)
+	slog.Info("lugares de OpenStreetMap", "cargados", n)
 	return err
 }
 
-func descargarParroquias(ctx context.Context, c *red.Cliente, provincias []string, destino string) error {
-	for _, p := range provincias {
-		if len(p) != 2 || strings.Trim(p, "0123456789") != "" {
-			return fmt.Errorf("código de provincia no válido: %q", p)
-		}
+func restaurar(ctx context.Context, a *almacen.Almacen, carpeta string) error {
+	if carpeta == "" {
+		return nil
 	}
-	type pagina struct {
-		Type                  string            `json:"type"`
-		Features              []json.RawMessage `json:"features"`
-		ExceededTransferLimit bool              `json:"exceededTransferLimit"`
-		Properties            struct {
-			ExceededTransferLimit bool `json:"exceededTransferLimit"`
-		} `json:"properties"`
+	vacia, err := a.Vacia(ctx)
+	if err != nil || !vacia {
+		return err
 	}
-	where := "DPA_PROVIN IN ('" + strings.Join(provincias, "','") + "')"
-	var todas []json.RawMessage
-	for desde := 0; ; desde += 1000 {
-		q := url.Values{
-			"where": {where}, "outFields": {"DPA_PROVIN,DPA_DESPRO,DPA_CANTON,DPA_DESCAN,DPA_PARROQ,DPA_DESPAR"},
-			"outSR": {"4326"}, "f": {"geojson"}, "resultOffset": {fmt.Sprint(desde)}, "resultRecordCount": {"1000"},
-			"orderByFields": {"DPA_PARROQ"},
-		}
-		d, err := c.Obtener(ctx, capaINEC+"?"+q.Encode())
-		if err != nil {
-			return err
-		}
-		var p pagina
-		if err := json.Unmarshal(d.Datos, &p); err != nil {
-			return fmt.Errorf("respuesta de la capa del INEC ilegible: %w", err)
-		}
-		todas = append(todas, p.Features...)
-		if (!p.ExceededTransferLimit && !p.Properties.ExceededTransferLimit) || len(p.Features) == 0 {
-			break
-		}
-	}
-	if len(todas) == 0 {
-		return errors.New("la capa del INEC no devolvió parroquias")
-	}
-	datos, err := json.Marshal(map[string]any{"type": "FeatureCollection", "features": todas})
+	n, err := a.Restaurar(ctx, carpeta)
+	slog.Info("estado anterior", "filas", n)
+	return err
+}
+
+func recolectar(ctx context.Context, a *almacen.Almacen, c sitios.Red, solo string, salida io.Writer) error {
+	t, err := territorio.Leer()
 	if err != nil {
 		return err
 	}
-	return guardar(destino, datos)
+	l := sitios.Nuevo(c, a, t)
+	l.Ahora = a.Ahora
+	elegidas := filtro(solo)
+	resumenes := []almacen.Resumen{}
+	buenas := 0
+	for _, f := range sitios.Fuentes() {
+		if len(elegidas) > 0 && !elegidas[f.Nombre] {
+			continue
+		}
+		r, err := a.GuardarLectura(ctx, l.Leer(ctx, f))
+		if err != nil {
+			return fmt.Errorf("al guardar %s: %w", f.Nombre, err)
+		}
+		slog.Info("fuente", "nombre", r.Fuente, "bien", r.Bien, "detalle", r.Detalle, "cortes", r.Cortes, "nuevos", r.Nuevos)
+		if r.Bien {
+			buenas++
+		}
+		resumenes = append(resumenes, r)
+	}
+	if err := escribirJSON(salida, resumenes); err != nil {
+		return err
+	}
+	if buenas == 0 {
+		return errNadaLeido
+	}
+	return nil
+}
+
+func publicarDatos(ctx context.Context, a *almacen.Almacen, carpeta string) error {
+	if carpeta == "" {
+		return errors.New("indica --salida")
+	}
+	if err := os.MkdirAll(carpeta, 0o755); err != nil {
+		return err
+	}
+	d, err := publicar.Escribir(ctx, a.Pool, carpeta, a.Ahora())
+	if err != nil {
+		return err
+	}
+	slog.Info("datos publicados", "carpeta", carpeta, "avisos", len(d.Avisos), "sin_hora", len(d.SinHora))
+	return nil
 }
 
 func filtro(s string) map[string]bool {
 	m := map[string]bool{}
 	for _, c := range strings.Split(s, ",") {
-		if c = strings.ToUpper(strings.TrimSpace(c)); c != "" {
+		if c = strings.ToLower(strings.TrimSpace(c)); c != "" {
 			m[c] = true
 		}
 	}
 	return m
-}
-
-func abrirArchivo(ruta string) (*os.File, error) {
-	if ruta == "" {
-		return nil, errors.New("indica --archivo")
-	}
-	return os.Open(ruta)
-}
-
-func guardar(destino string, datos []byte) error {
-	if destino == "" {
-		return errors.New("indica --salida")
-	}
-	return os.WriteFile(destino, datos, 0o644)
 }
 
 func escribirJSON(w io.Writer, v any) error {

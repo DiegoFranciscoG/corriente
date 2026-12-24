@@ -154,7 +154,7 @@ func (c *Cliente) permitido(ctx context.Context, u *url.URL) (bool, error) {
 		c.reglas[u.Host] = r
 		c.mu.Unlock()
 	}
-	return r.permite(u.EscapedPath()), nil
+	return r.permite(u.RequestURI()), nil
 }
 
 type regla struct {
@@ -204,26 +204,40 @@ func leerRobots(r io.Reader) *robots {
 	return &robots{grupos["*"]}
 }
 
-// permite aplica la regla de prefijo más largo; en empate gana allow.
+// permite aplica la regla más larga que calce; en empate gana allow. Un "*"
+// dentro de la regla calza con cualquier texto y un "$" al final la hace exacta.
 func (r *robots) permite(ruta string) bool {
 	if ruta == "" {
 		ruta = "/"
 	}
 	mejor, permitir := -1, true
 	for _, rg := range r.reglas {
-		p := strings.TrimSuffix(rg.prefijo, "*")
-		exacto := strings.HasSuffix(p, "$")
-		p = strings.TrimSuffix(p, "$")
-		coincide := strings.HasPrefix(ruta, p)
-		if exacto {
-			coincide = ruta == p
-		}
-		if !coincide {
+		if !calza(rg.prefijo, ruta) {
 			continue
 		}
-		if len(p) > mejor || (len(p) == mejor && rg.permitir) {
-			mejor, permitir = len(p), rg.permitir
+		if n := len(rg.prefijo); n > mejor || (n == mejor && rg.permitir) {
+			mejor, permitir = n, rg.permitir
 		}
 	}
 	return permitir
+}
+
+func calza(patron, ruta string) bool {
+	exacto := strings.HasSuffix(patron, "$")
+	partes := strings.Split(strings.TrimSuffix(patron, "$"), "*")
+	if !strings.HasPrefix(ruta, partes[0]) {
+		return false
+	}
+	resto := ruta[len(partes[0]):]
+	for i, p := range partes[1:] {
+		if exacto && i == len(partes)-2 {
+			return strings.HasSuffix(resto, p)
+		}
+		j := strings.Index(resto, p)
+		if j < 0 {
+			return false
+		}
+		resto = resto[j+len(p):]
+	}
+	return !exacto || resto == ""
 }

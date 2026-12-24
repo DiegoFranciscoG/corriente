@@ -6,7 +6,6 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
-	"errors"
 	"fmt"
 	"io/fs"
 	"sort"
@@ -17,13 +16,18 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/DiegoFranciscoG/corriente/db"
+	"github.com/DiegoFranciscoG/corriente/recolector/internal/aviso"
 	"github.com/DiegoFranciscoG/corriente/recolector/internal/geo"
-	"github.com/DiegoFranciscoG/corriente/recolector/internal/plantilla"
 	"github.com/DiegoFranciscoG/corriente/recolector/internal/sectores"
+	"github.com/DiegoFranciscoG/corriente/recolector/internal/territorio"
 )
 
-// Almacen envuelve el pool de conexiones.
-type Almacen struct{ Pool *pgxpool.Pool }
+// Almacen envuelve el pool de conexiones. Ahora es el reloj de toda la corrida:
+// las pruebas lo fijan en el día de los avisos guardados.
+type Almacen struct {
+	Pool  *pgxpool.Pool
+	Ahora func() time.Time
+}
 
 // Abrir conecta con la base indicada por la URL.
 func Abrir(ctx context.Context, dsn string) (*Almacen, error) {
@@ -35,7 +39,7 @@ func Abrir(ctx context.Context, dsn string) (*Almacen, error) {
 		pool.Close()
 		return nil, fmt.Errorf("no hay conexión con la base: %w", err)
 	}
-	return &Almacen{Pool: pool}, nil
+	return &Almacen{Pool: pool, Ahora: time.Now}, nil
 }
 
 // Cerrar libera las conexiones.
@@ -90,99 +94,166 @@ func (a *Almacen) Migrar(ctx context.Context) ([]string, error) {
 	return aplicadas, nil
 }
 
-// GuardarFuente registra (o reactiva) una fuente y devuelve su id.
-func (a *Almacen) GuardarFuente(ctx context.Context, distribuidora, url, tipo string) (int64, error) {
-	var id int64
-	err := a.Pool.QueryRow(ctx, `
-		INSERT INTO fuente (distribuidora, url, tipo) VALUES ($1, $2, $3)
-		ON CONFLICT (url) DO UPDATE SET activa = true, vista_en = now(), distribuidora = EXCLUDED.distribuidora
-		RETURNING id`, distribuidora, url, tipo).Scan(&id)
-	return id, err
-}
-
-// DocumentoConocido indica si ya se procesó un archivo con esa huella.
-func (a *Almacen) DocumentoConocido(ctx context.Context, sha string) (bool, error) {
-	var existe bool
-	err := a.Pool.QueryRow(ctx, `SELECT EXISTS (SELECT 1 FROM documento WHERE sha256 = $1)`, sha).Scan(&existe)
-	return existe, err
-}
-
-// Documento es un archivo descargado y su lectura.
-type Documento struct {
-	FuenteID      int64
-	Distribuidora string
-	URL           string
-	SHA256        string
-	Bytes         int
-	Texto         string
-	Resultado     plantilla.Resultado
-	ErrLectura    error
-}
-
-// Resumen cuenta lo que pasó al guardar un documento.
+// Resumen cuenta lo que pasó al guardar una lectura.
 type Resumen struct {
-	DocumentoID int64 `json:"documento_id"`
-	Nuevos      int   `json:"avisos_nuevos"`
-	Repetidos   int   `json:"avisos_repetidos"`
-	Pendientes  int   `json:"filas_pendientes"`
-	Ubicados    int   `json:"sectores_ubicados"`
-	Sectores    int   `json:"sectores"`
+	Fuente     string `json:"fuente"`
+	Bien       bool   `json:"bien"`
+	Detalle    string `json:"detalle,omitempty"`
+	Documentos int    `json:"documentos"`
+	Cortes     int    `json:"cortes"`
+	Nuevos     int    `json:"cortes_nuevos"`
+	Retirados  int    `json:"cortes_retirados"`
+	Sectores   int    `json:"sectores"`
+	Ubicados   int    `json:"sectores_ubicados"`
+	Dudas      int    `json:"dudas"`
 }
 
-// GuardarDocumento guarda el documento, sus avisos y ubica los sectores, todo
-// en una transacción. Un aviso republicado (misma huella) no se duplica.
-func (a *Almacen) GuardarDocumento(ctx context.Context, d Documento) (Resumen, error) {
-	var r Resumen
-	estado, nota := "leido", ""
-	switch {
-	case d.ErrLectura != nil:
-		estado, nota = "error", d.ErrLectura.Error()
-	case len(d.Resultado.Pendientes) > 0:
-		estado = "revisar"
-		nota = fmt.Sprintf("%d filas necesitan revisión", len(d.Resultado.Pendientes))
-	}
+// GuardarLectura guarda en una transacción el resultado de visitar una fuente:
+// el intento, los documentos, sus cortes y dónde quedan.
+func (a *Almacen) GuardarLectura(ctx context.Context, l aviso.Lectura) (Resumen, error) {
+	r := Resumen{Fuente: l.Fuente, Bien: l.Bien, Detalle: l.Detalle, Documentos: len(l.Documentos)}
 	err := pgx.BeginFunc(ctx, a.Pool, func(tx pgx.Tx) error {
+		var fuente int64
 		if err := tx.QueryRow(ctx, `
-			INSERT INTO documento (fuente_id, url, sha256, bytes, texto, estado, nota)
-			VALUES ($1, $2, $3, $4, $5, $6, NULLIF($7, '')) RETURNING id`,
-			d.FuenteID, d.URL, d.SHA256, d.Bytes, d.Texto, estado, nota).Scan(&r.DocumentoID); err != nil {
+			INSERT INTO fuente (distribuidora, url, tipo, nombre) VALUES (NULLIF($1, ''), $2, 'html', $3)
+			ON CONFLICT (nombre) DO UPDATE SET url = EXCLUDED.url, activa = true, vista_en = now()
+			RETURNING id`, l.Empresa, l.URL, l.Fuente).Scan(&fuente); err != nil {
 			return err
 		}
-		r.Pendientes = len(d.Resultado.Pendientes)
-		for _, f := range d.Resultado.Filas {
-			lista := f.ListaSectores()
-			var id int64
-			err := tx.QueryRow(ctx, `
-				INSERT INTO aviso (documento_id, distribuidora, provincia_texto, zona_texto, sectores_texto,
-				                   tipo_trabajo, inicio, fin, metodo, confianza, huella)
-				VALUES ($1, $2, NULLIF($3, ''), NULLIF($4, ''), $5, NULLIF($6, ''), $7, $8, 'plantilla', $9, $10)
-				ON CONFLICT (huella) DO NOTHING RETURNING id`,
-				r.DocumentoID, d.Distribuidora, f.Provincia, f.Zona, f.Sectores, f.Tipo,
-				f.Inicio, f.Fin, f.Confianza, Huella(d.Distribuidora, f.Inicio, f.Fin, lista)).Scan(&id)
-			if errors.Is(err, pgx.ErrNoRows) {
-				r.Repetidos++
-				continue
+		for _, d := range l.Documentos {
+			if err := guardarDocumento(ctx, tx, fuente, l.En, d, &r); err != nil {
+				return fmt.Errorf("%s: %w", d.URL, err)
 			}
-			if err != nil {
-				return err
-			}
-			r.Nuevos++
-			for _, s := range lista {
-				if _, err := tx.Exec(ctx, `INSERT INTO aviso_sector (aviso_id, sector_texto) VALUES ($1, $2)
-					ON CONFLICT DO NOTHING`, id, s); err != nil {
-					return err
-				}
-			}
-			r.Sectores += len(lista)
-			var n int
-			if err := tx.QueryRow(ctx, `SELECT ubicar_aviso($1)`, id).Scan(&n); err != nil {
-				return err
-			}
-			r.Ubicados += n
 		}
-		return nil
+		_, err := tx.Exec(ctx, `
+			INSERT INTO lectura (fuente, distribuidora, url, leido_en, bien, detalle, avisos)
+			VALUES ($1, NULLIF($2, ''), $3, $4, $5, NULLIF($6, ''), $7)
+			ON CONFLICT (fuente, leido_en) DO NOTHING`, l.Fuente, l.Empresa, l.URL, l.En, l.Bien, l.Detalle, r.Cortes)
+		return err
 	})
 	return r, err
+}
+
+func guardarDocumento(ctx context.Context, tx pgx.Tx, fuente int64, leido time.Time, d aviso.Documento, r *Resumen) error {
+	estado := "leido"
+	if len(d.Dudas) > 0 {
+		estado = "revisar"
+	}
+	dudas := d.Dudas
+	if dudas == nil {
+		dudas = []string{}
+	}
+	var id int64
+	if err := tx.QueryRow(ctx, `
+		INSERT INTO documento (fuente_id, empresa, url, sha256, bytes, estado, titulo, publicado_en, para_el, dudas, canton_dpa, obtenido_en, visto_en)
+		VALUES ($1, $2, $3, $4, $5, $6, NULLIF($7, ''), $8, $9, $10, NULLIF($11, ''), $12, $12)
+		ON CONFLICT (sha256) DO UPDATE SET visto_en = EXCLUDED.visto_en, dudas = EXCLUDED.dudas, estado = EXCLUDED.estado
+		RETURNING id`,
+		fuente, d.Empresa, d.URL, d.SHA256, d.Bytes, estado, d.Titulo, cuando(d.Publicado), dia(d.Para), dudas, d.Canton, leido).Scan(&id); err != nil {
+		return err
+	}
+	r.Dudas += len(d.Dudas)
+	vistos := []int64{}
+	for _, c := range d.Cortes {
+		r.Cortes++
+		avisoID, err := guardarCorte(ctx, tx, id, leido, d, c, r)
+		if err != nil {
+			return err
+		}
+		vistos = append(vistos, avisoID)
+		if _, err := tx.Exec(ctx, `
+			INSERT INTO publicacion (aviso_id, url, fuente_id, publicado_en, visto_en) VALUES ($1, $2, $3, $4, $5)
+			ON CONFLICT (aviso_id, url) DO UPDATE SET visto_en = EXCLUDED.visto_en, retirado_en = NULL`,
+			avisoID, d.URL, fuente, cuando(d.Publicado), leido); err != nil {
+			return err
+		}
+	}
+	if !d.Completo || len(d.Dudas) > 0 {
+		return nil // con dudas no se sabe si un corte se retiró o no se pudo leer
+	}
+	t, err := tx.Exec(ctx, `
+		UPDATE publicacion p SET retirado_en = $2 FROM aviso a
+		WHERE a.id = p.aviso_id AND p.url = $1 AND p.retirado_en IS NULL AND a.fin > $2 AND NOT (a.id = ANY($3))`,
+		d.URL, leido, vistos)
+	if err != nil {
+		return err
+	}
+	r.Retirados += int(t.RowsAffected())
+	return nil
+}
+
+func guardarCorte(ctx context.Context, tx pgx.Tx, documento int64, leido time.Time, d aviso.Documento, c aviso.Corte, r *Resumen) (int64, error) {
+	lista := make([]string, len(c.Sectores))
+	for i, s := range c.Sectores {
+		lista[i] = s.Texto
+	}
+	if len(lista) == 0 {
+		lista = []string{d.URL} // sin sectores, lo que distingue al aviso es su página
+	}
+	huella := Huella(d.Empresa, c.Inicio, c.Fin, append(lista, c.Canton))
+	var id int64
+	var nuevo bool
+	if err := tx.QueryRow(ctx, `
+		INSERT INTO aviso (documento_id, distribuidora, provincia_texto, sectores_texto, tipo_trabajo,
+		                   inicio, fin, metodo, confianza, huella, canton_dpa, creado_en)
+		VALUES ($1, $2, NULLIF($3, ''), NULLIF($4, ''), NULLIF($5, ''), $6, $7, 'plantilla', $8, $9, NULLIF($10, ''), $11)
+		ON CONFLICT (huella) DO UPDATE SET tipo_trabajo = EXCLUDED.tipo_trabajo
+		RETURNING id, xmax = 0`,
+		documento, d.Empresa, c.Provincia, c.Texto, c.Motivo, c.Inicio, c.Fin, c.Confianza, huella, c.Canton, leido).Scan(&id, &nuevo); err != nil {
+		return 0, err
+	}
+	if !nuevo {
+		return id, nil
+	}
+	r.Nuevos++
+	for i, s := range c.Sectores {
+		if _, err := tx.Exec(ctx, `INSERT INTO aviso_sector (aviso_id, orden, sector_texto, es_via) VALUES ($1, $2, $3, $4)
+			ON CONFLICT DO NOTHING`, id, i, sectores.Legible(s.Texto), s.EsVia); err != nil {
+			return 0, err
+		}
+	}
+	r.Sectores += len(c.Sectores)
+	var n int
+	if err := tx.QueryRow(ctx, `SELECT ubicar_aviso($1)`, id).Scan(&n); err != nil {
+		return 0, err
+	}
+	r.Ubicados += n
+	return id, nil
+}
+
+func cuando(t time.Time) *time.Time {
+	if t.IsZero() {
+		return nil
+	}
+	return &t
+}
+
+func dia(t time.Time) *string {
+	if t.IsZero() {
+		return nil
+	}
+	s := t.Format("2006-01-02")
+	return &s
+}
+
+// Conocida dice si una dirección ya se leyó y si todavía anuncia cortes futuros.
+func (a *Almacen) Conocida(ctx context.Context, direccion string) (conocida, vigente bool, err error) {
+	err = a.Pool.QueryRow(ctx, `
+		SELECT EXISTS (SELECT 1 FROM documento WHERE url = $1),
+		       EXISTS (SELECT 1 FROM publicacion p JOIN aviso a ON a.id = p.aviso_id
+		               WHERE p.url = $1 AND p.retirado_en IS NULL AND a.fin > $2)`, direccion, a.Ahora()).Scan(&conocida, &vigente)
+	return conocida, vigente, err
+}
+
+// Vigentes devuelve las direcciones de una fuente que anuncian cortes futuros.
+func (a *Almacen) Vigentes(ctx context.Context, fuente string) ([]string, error) {
+	filas, err := a.Pool.Query(ctx, `
+		SELECT DISTINCT p.url FROM publicacion p JOIN aviso a ON a.id = p.aviso_id JOIN fuente f ON f.id = p.fuente_id
+		WHERE f.nombre = $1 AND p.retirado_en IS NULL AND a.fin > $2 ORDER BY p.url`, fuente, a.Ahora())
+	if err != nil {
+		return nil, err
+	}
+	return pgx.CollectRows(filas, pgx.RowTo[string])
 }
 
 // Huella identifica un aviso aunque se republique en otro PDF.
@@ -198,54 +269,67 @@ func Huella(distribuidora string, inicio, fin time.Time, lista []string) string 
 	return hex.EncodeToString(h[:])
 }
 
-// CargarDivisiones inserta o actualiza provincias, cantones y parroquias, y
-// calcula la geometría de cantones y provincias uniendo sus parroquias.
-func (a *Almacen) CargarDivisiones(ctx context.Context, divisiones []geo.Division) (int, error) {
-	n := 0
-	err := pgx.BeginFunc(ctx, a.Pool, func(tx pgx.Tx) error {
-		for _, d := range divisiones {
+// CargarTerritorio guarda la división política, las empresas y el área de cada
+// una. Los límites de los cantones vienen en el repositorio; los de las
+// provincias se calculan uniendo sus cantones.
+func (a *Almacen) CargarTerritorio(ctx context.Context, t *territorio.Territorio) error {
+	return pgx.BeginFunc(ctx, a.Pool, func(tx pgx.Tx) error {
+		lote := &pgx.Batch{}
+		for _, d := range t.Divisiones {
 			var geom *string
 			if len(d.Geometry) > 0 {
 				g := string(d.Geometry)
 				geom = &g
 			}
-			if _, err := tx.Exec(ctx, `
+			padre := ""
+			if len(d.DPA) > 2 {
+				padre = d.DPA[:len(d.DPA)-2]
+			}
+			lote.Queue(`
 				INSERT INTO division (dpa, nivel, nombre, padre, geom)
 				VALUES ($1, $2, $3, NULLIF($4, ''),
-				        CASE WHEN $5::text IS NULL THEN NULL
-				             ELSE ST_Multi(ST_MakeValid(ST_SetSRID(ST_GeomFromGeoJSON($5::text), 4326))) END)
+				        CASE WHEN $5::text IS NOT NULL
+				             THEN ST_Multi(ST_CollectionExtract(ST_MakeValid(ST_SetSRID(ST_GeomFromGeoJSON($5::text), 4326)), 3)) END)
 				ON CONFLICT (dpa) DO UPDATE SET nombre = EXCLUDED.nombre, geom = COALESCE(EXCLUDED.geom, division.geom)`,
-				d.DPA, d.Nivel, d.Nombre, d.Padre, geom); err != nil {
-				return fmt.Errorf("división %s: %w", d.DPA, err)
-			}
-			n++
+				d.DPA, d.Nivel, d.Nombre, padre, geom)
 		}
-		for _, nivel := range []string{"canton", "provincia"} {
-			if _, err := tx.Exec(ctx, `
-				UPDATE division p SET geom = sub.geom
-				FROM (SELECT padre, ST_Multi(ST_Union(geom)) AS geom FROM division
-				      WHERE geom IS NOT NULL GROUP BY padre) sub
-				WHERE p.nivel = $1 AND sub.padre = p.dpa`, nivel); err != nil {
-				return err
-			}
+		lote.Queue(`
+			UPDATE division p SET geom = sub.geom
+			FROM (SELECT padre, ST_Multi(ST_Union(geom)) AS geom FROM division
+			      WHERE nivel = 'canton' AND geom IS NOT NULL GROUP BY padre) sub
+			WHERE p.nivel = 'provincia' AND sub.padre = p.dpa`)
+		for _, e := range t.Empresas {
+			lote.Queue(`
+				INSERT INTO distribuidora (codigo, nombre, corto, telefono, pagina, zona, modo, nota)
+				VALUES ($1, $2, $3, NULLIF($4, ''), $5, $6, $7, NULLIF($8, ''))
+				ON CONFLICT (codigo) DO UPDATE SET nombre = EXCLUDED.nombre, corto = EXCLUDED.corto,
+				  telefono = EXCLUDED.telefono, pagina = EXCLUDED.pagina, zona = EXCLUDED.zona,
+				  modo = EXCLUDED.modo, nota = EXCLUDED.nota`,
+				e.Codigo, e.Nombre, e.Corto, e.Telefono, e.Pagina, e.Zona, e.Modo, e.Nota)
 		}
-		return nil
+		lote.Queue(`DELETE FROM area_servicio`)
+		for _, x := range t.Areas {
+			lote.Queue(`INSERT INTO area_servicio (distribuidora, dpa, buscar, fuente) VALUES ($1, $2, $3, $4)`,
+				x.Codigo, x.DPA, x.Buscar, x.Fuente)
+		}
+		return tx.SendBatch(ctx, lote).Close()
 	})
-	return n, err
 }
 
-// CargarLugares inserta lugares de OSM y les asigna la parroquia que los contiene.
+// CargarLugares inserta lugares de OSM y les asigna el cantón y la parroquia que
+// los contienen.
 func (a *Almacen) CargarLugares(ctx context.Context, lugares []geo.Lugar) (int, error) {
 	n := 0
 	err := pgx.BeginFunc(ctx, a.Pool, func(tx pgx.Tx) error {
 		for _, l := range lugares {
 			if _, err := tx.Exec(ctx, `
-				INSERT INTO lugar (nombre, tipo, geom, origen, origen_id, parroquia_dpa)
+				INSERT INTO lugar (nombre, tipo, geom, origen, origen_id, parroquia_dpa, canton_dpa)
 				SELECT $1, $2::tipo_lugar, pt, 'osm', $5,
-				       (SELECT dpa FROM division WHERE nivel = 'parroquia' AND ST_Covers(geom, pt) LIMIT 1)
+				       (SELECT dpa FROM division WHERE nivel = 'parroquia' AND ST_Covers(geom, pt) LIMIT 1),
+				       (SELECT dpa FROM division WHERE nivel = 'canton' AND ST_Covers(geom, pt) LIMIT 1)
 				FROM (SELECT ST_SetSRID(ST_MakePoint($3, $4), 4326) AS pt) p
 				ON CONFLICT (origen, origen_id) DO UPDATE SET nombre = EXCLUDED.nombre, geom = EXCLUDED.geom,
-				  parroquia_dpa = EXCLUDED.parroquia_dpa`,
+				  parroquia_dpa = EXCLUDED.parroquia_dpa, canton_dpa = EXCLUDED.canton_dpa`,
 				l.Nombre, l.Tipo, l.Lon, l.Lat, l.OrigenID); err != nil {
 				return fmt.Errorf("lugar %s: %w", l.OrigenID, err)
 			}

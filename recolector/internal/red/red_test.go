@@ -113,3 +113,19 @@ func TestEsperaEntrePeticiones(t *testing.T) {
 		t.Errorf("esperas = %v", esperas)
 	}
 }
+
+func TestRobotsConComodines(t *testing.T) {
+	r := leerRobots(strings.NewReader("User-agent: *\nDisallow: /*?buscar=\nDisallow: /*.zip$\nDisallow: /privado\nAllow: /privado/avisos\n"))
+	for ruta, quiere := range map[string]bool{
+		"/trabajos/?unidad=milagro": true,
+		"/trabajos/?buscar=luz":     false,
+		"/a/b.zip":                  false,
+		"/a/b.zip.html":             true,
+		"/privado/x":                false,
+		"/privado/avisos/1":         true,
+	} {
+		if got := r.permite(ruta); got != quiere {
+			t.Errorf("permite(%q) = %v", ruta, got)
+		}
+	}
+}
