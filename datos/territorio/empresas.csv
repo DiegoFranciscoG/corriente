@@ -1,0 +1,21 @@
+codigo,nombre,corto,telefono,pagina,zona,modo,nota
+EMELNORTE,Empresa Eléctrica Regional Norte,Emelnorte,136,https://www.emelnorte.com/trabajos-programados/,America/Guayaquil,texto,
+EEASA,Empresa Eléctrica Ambato Regional Centro Norte,Eléctrica Ambato,136,https://www.eeasa.com.ec/trabajos-programados/,America/Guayaquil,texto,
+GALAPAGOS,Empresa Eléctrica Provincial Galápagos,Elecgalápagos,05 252 0136,https://www.elecgalapagos.com.ec/category/mantenimiento-programado-santa-cruz/,Pacific/Galapagos,texto,
+ELEPCO,Empresa Eléctrica Provincial Cotopaxi,Elepco,136,https://elepcosa.com.ec/suspensiones/,America/Guayaquil,hora,Escribe la fecha y la hora. Los sectores van dentro de una imagen.
+AZOGUES,Empresa Eléctrica Azogues,Eléctrica Azogues,07 224 0377,https://www.eea.gob.ec/noticias/,America/Guayaquil,titulo,Escribe el sector y el día en que avisó. La hora va dentro de una imagen.
+CENTROSUR,Empresa Eléctrica Regional Centro Sur,Centrosur,136,https://www.centrosur.gob.ec/suspensiones-programadas/,America/Guayaquil,texto,
+EEQ,Empresa Eléctrica Quito,Eléctrica Quito,,https://www.eeq.com.ec/documents/d/empresa-electrica-quito/mantenimientos-eeq,America/Guayaquil,texto,
+CNEL-GYE,CNEL EP Guayaquil,CNEL Guayaquil,1800 263 537,https://www.cnelep.gob.ec/trabajos-programados/,America/Guayaquil,cnel,
+CNEL-GLR,CNEL EP Guayas Los Ríos,CNEL Guayas Los Ríos,1800 263 537,https://www.cnelep.gob.ec/trabajos-programados/,America/Guayaquil,cnel,
+CNEL-MAN,CNEL EP Manabí,CNEL Manabí,1800 263 537,https://www.cnelep.gob.ec/trabajos-programados/,America/Guayaquil,cnel,
+CNEL-MIL,CNEL EP Milagro,CNEL Milagro,1800 263 537,https://www.cnelep.gob.ec/trabajos-programados/,America/Guayaquil,cnel,
+CNEL-ORO,CNEL EP El Oro,CNEL El Oro,1800 263 537,https://www.cnelep.gob.ec/trabajos-programados/,America/Guayaquil,cnel,
+CNEL-LRS,CNEL EP Los Ríos,CNEL Los Ríos,1800 263 537,https://www.cnelep.gob.ec/trabajos-programados/,America/Guayaquil,cnel,
+CNEL-ESM,CNEL EP Esmeraldas,CNEL Esmeraldas,1800 263 537,https://www.cnelep.gob.ec/trabajos-programados/,America/Guayaquil,cnel,
+CNEL-STD,CNEL EP Santo Domingo,CNEL Santo Domingo,1800 263 537,https://www.cnelep.gob.ec/trabajos-programados/,America/Guayaquil,cnel,
+CNEL-STE,CNEL EP Santa Elena,CNEL Santa Elena,1800 263 537,https://www.cnelep.gob.ec/trabajos-programados/,America/Guayaquil,cnel,
+CNEL-SUC,CNEL EP Sucumbíos,CNEL Sucumbíos,1800 263 537,https://www.cnelep.gob.ec/trabajos-programados/,America/Guayaquil,cnel,"El 24 de diciembre de 2026 su página decía que no había trabajos, y su cuenta de X anunciaba un corte en Shushufindi para el 28, de 03:00 a 06:00."
+CNEL-BOL,CNEL EP Bolívar,CNEL Bolívar,1800 263 537,https://www.cnelep.gob.ec/trabajos-programados/,America/Guayaquil,cnel,
+EERSA,Empresa Eléctrica Riobamba,Eléctrica Riobamba,,https://www.eersa.com.ec/site/trabajos-programados/,America/Guayaquil,cerrada,Su página pide comprobar que eres una persona. Un programa no puede leerla y corriente no lo intenta. Visto el 24 de diciembre de 2026.
+EERSSA,Empresa Eléctrica Regional del Sur,Eléctrica del Sur,,https://www.eerssa.gob.ec/suspensiones-programadas/,America/Guayaquil,cerrada,Su página rechazó la lectura. Visto el 24 de diciembre de 2026.

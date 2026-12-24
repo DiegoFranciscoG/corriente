@@ -1,0 +1,1504 @@
+dpa,nivel,nombre
+01,provincia,Azuay
+02,provincia,Bolívar
+03,provincia,Cañar
+04,provincia,Carchi
+05,provincia,Cotopaxi
+06,provincia,Chimborazo
+07,provincia,El Oro
+08,provincia,Esmeraldas
+09,provincia,Guayas
+10,provincia,Imbabura
+11,provincia,Loja
+12,provincia,Los Ríos
+13,provincia,Manabí
+14,provincia,Morona Santiago
+15,provincia,Napo
+16,provincia,Pastaza
+17,provincia,Pichincha
+18,provincia,Tungurahua
+19,provincia,Zamora Chinchipe
+20,provincia,Galápagos
+21,provincia,Sucumbíos
+22,provincia,Orellana
+23,provincia,Santo Domingo de los Tsáchilas
+24,provincia,Santa Elena
+0101,canton,Cuenca
+0102,canton,Girón
+0103,canton,Gualaceo
+0104,canton,Nabón
+0105,canton,Paute
+0106,canton,Pucará
+0107,canton,San Fernando
+0108,canton,Santa Isabel
+0109,canton,Sígsig
+0110,canton,Oña
+0111,canton,Chordeleg
+0112,canton,El Pan
+0113,canton,Sevilla de Oro
+0114,canton,Guachapala
+0115,canton,Camilo Ponce Enríquez
+0201,canton,Guaranda
+0202,canton,Chillanes
+0203,canton,Chimbo
+0204,canton,Echeandía
+0205,canton,San Miguel
+0206,canton,Caluma
+0207,canton,Las Naves
+0301,canton,Azogues
+0302,canton,Biblián
+0303,canton,Cañar
+0304,canton,La Troncal
+0305,canton,El Tambo
+0306,canton,Déleg
+0307,canton,Suscal
+0401,canton,Tulcán
+0402,canton,Bolívar
+0403,canton,Espejo
+0404,canton,Mira
+0405,canton,Montúfar
+0406,canton,San Pedro de Huaca
+0501,canton,Latacunga
+0502,canton,La Maná
+0503,canton,Pangua
+0504,canton,Pujilí
+0505,canton,Salcedo
+0506,canton,Saquisilí
+0507,canton,Sigchos
+0601,canton,Riobamba
+0602,canton,Alausí
+0603,canton,Colta
+0604,canton,Chambo
+0605,canton,Chunchi
+0606,canton,Guamote
+0607,canton,Guano
+0608,canton,Pallatanga
+0609,canton,Penipe
+0610,canton,Cumandá
+0701,canton,Machala
+0702,canton,Arenillas
+0703,canton,Atahualpa
+0704,canton,Balsas
+0705,canton,Chilla
+0706,canton,El Guabo
+0707,canton,Huaquillas
+0708,canton,Marcabelí
+0709,canton,Pasaje
+0710,canton,Piñas
+0711,canton,Portovelo
+0712,canton,Santa Rosa
+0713,canton,Zaruma
+0714,canton,Las Lajas
+0801,canton,Esmeraldas
+0802,canton,Eloy Alfaro
+0803,canton,Muisne
+0804,canton,Quinindé
+0805,canton,San Lorenzo
+0806,canton,Atacames
+0807,canton,Rioverde
+0901,canton,Guayaquil
+0902,canton,Alfredo Baquerizo Moreno (Juján)
+0903,canton,Balao
+0904,canton,Balzar
+0905,canton,Colimes
+0906,canton,Daule
+0907,canton,Durán
+0908,canton,El Empalme
+0909,canton,El Triunfo
+0910,canton,Milagro
+0911,canton,Naranjal
+0912,canton,Naranjito
+0913,canton,Palestina
+0914,canton,Pedro Carbo
+0916,canton,Samborondón
+0918,canton,Santa Lucía
+0919,canton,Salitre
+0920,canton,San Jacinto de Yaguachi
+0921,canton,Playas
+0922,canton,Simón Bolívar
+0923,canton,Coronel Marcelino Maridueña
+0924,canton,Lomas de Sargentillo
+0925,canton,Nobol
+0927,canton,General Antonio Elizalde
+0928,canton,Isidro Ayora
+1001,canton,Ibarra
+1002,canton,Antonio Ante
+1003,canton,Cotacachi
+1004,canton,Otavalo
+1005,canton,Pimampiro
+1006,canton,San Miguel de Urcuquí
+1101,canton,Loja
+1102,canton,Calvas
+1103,canton,Catamayo
+1104,canton,Celica
+1105,canton,Chaguarpamba
+1106,canton,Espíndola
+1107,canton,Gonzanamá
+1108,canton,Macará
+1109,canton,Paltas
+1110,canton,Puyango
+1111,canton,Saraguro
+1112,canton,Sozoranga
+1113,canton,Zapotillo
+1114,canton,Pindal
+1115,canton,Quilanga
+1116,canton,Olmedo
+1201,canton,Babahoyo
+1202,canton,Baba
+1203,canton,Montalvo
+1204,canton,Puebloviejo
+1205,canton,Quevedo
+1206,canton,Urdaneta
+1207,canton,Ventanas
+1208,canton,Vinces
+1209,canton,Palenque
+1210,canton,Buena Fe
+1211,canton,Valencia
+1212,canton,Mocache
+1213,canton,Quinsaloma
+1301,canton,Portoviejo
+1302,canton,Bolívar
+1303,canton,Chone
+1304,canton,El Carmen
+1305,canton,Flavio Alfaro
+1306,canton,Jipijapa
+1307,canton,Junín
+1308,canton,Manta
+1309,canton,Montecristi
+1310,canton,Paján
+1311,canton,Pichincha
+1312,canton,Rocafuerte
+1313,canton,Santa Ana
+1314,canton,Sucre
+1315,canton,Tosagua
+1316,canton,24 de Mayo
+1317,canton,Pedernales
+1318,canton,Olmedo
+1319,canton,Puerto López
+1320,canton,Jama
+1321,canton,Jaramijó
+1322,canton,San Vicente
+1401,canton,Morona
+1402,canton,Gualaquiza
+1403,canton,Limón Indanza
+1404,canton,Palora
+1405,canton,Santiago
+1406,canton,Sucúa
+1407,canton,Huamboya
+1408,canton,San Juan Bosco
+1409,canton,Taisha
+1410,canton,Logroño
+1411,canton,Pablo Sexto
+1412,canton,Tiwintza
+1413,canton,Sevilla Don Bosco
+1501,canton,Tena
+1503,canton,Archidona
+1504,canton,El Chaco
+1507,canton,Quijos
+1509,canton,Carlos Julio Arosemena Tola
+1601,canton,Pastaza
+1602,canton,Mera
+1603,canton,Santa Clara
+1604,canton,Arajuno
+1701,canton,Distrito Metropolitano de Quito
+1702,canton,Cayambe
+1703,canton,Mejía
+1704,canton,Pedro Moncayo
+1705,canton,Rumiñahui
+1707,canton,San Miguel de los Bancos
+1708,canton,Pedro Vicente Maldonado
+1709,canton,Puerto Quito
+1801,canton,Ambato
+1802,canton,Baños de Agua Santa
+1803,canton,Cevallos
+1804,canton,Mocha
+1805,canton,Patate
+1806,canton,Quero
+1807,canton,San Pedro de Pelileo
+1808,canton,Santiago de Píllaro
+1809,canton,Tisaleo
+1901,canton,Zamora
+1902,canton,Chinchipe
+1903,canton,Nangaritza
+1904,canton,Yacuambi
+1905,canton,Yantzaza
+1906,canton,El Pangui
+1907,canton,Centinela del Cóndor
+1908,canton,Palanda
+1909,canton,Paquisha
+2001,canton,San Cristóbal
+2002,canton,Isabela
+2003,canton,Santa Cruz
+2101,canton,Lago Agrio
+2102,canton,Gonzalo Pizarro
+2103,canton,Putumayo
+2104,canton,Shushufindi
+2105,canton,Sucumbíos
+2106,canton,Cascales
+2107,canton,Cuyabeno
+2201,canton,Francisco de Orellana
+2202,canton,Aguarico
+2203,canton,La Joya de los Sachas
+2204,canton,Loreto
+2301,canton,Santo Domingo
+2302,canton,La Concordia
+2401,canton,Santa Elena
+2402,canton,La Libertad
+2403,canton,Salinas
+010101,parroquia,Bellavista
+010102,parroquia,Cañaribamba
+010103,parroquia,El Batán
+010104,parroquia,El Sagrario
+010105,parroquia,El Vecino
+010106,parroquia,Gil Ramírez Dávalos
+010107,parroquia,Huaynacápac
+010108,parroquia,Machángara
+010109,parroquia,Monay
+010110,parroquia,San Blas
+010111,parroquia,San Sebastián
+010112,parroquia,Sucre
+010113,parroquia,Totoracocha
+010114,parroquia,Yanuncay
+010115,parroquia,Hermano Miguel
+010151,parroquia,Baños
+010152,parroquia,Cumbe
+010153,parroquia,Chaucha
+010154,parroquia,Checa
+010155,parroquia,Chiquintad
+010156,parroquia,Llacao
+010157,parroquia,Molleturo
+010158,parroquia,Nulti
+010159,parroquia,Octavio Cordero Palacios
+010160,parroquia,Paccha
+010161,parroquia,Quingeo
+010162,parroquia,Ricaurte
+010163,parroquia,San Joaquín
+010164,parroquia,Santa Ana
+010165,parroquia,Sayausí
+010166,parroquia,Sidcay
+010167,parroquia,Sinincay
+010168,parroquia,Tarqui
+010169,parroquia,Turi
+010170,parroquia,Valle
+010171,parroquia,Victoria del Portete
+010250,parroquia,Girón
+010251,parroquia,La Asunción
+010252,parroquia,San Gerardo
+010350,parroquia,Gualaceo
+010352,parroquia,Daniel Córdova Toral
+010353,parroquia,Jadán
+010354,parroquia,Mariano Moreno
+010356,parroquia,Remigio Crespo Toral
+010357,parroquia,San Juan
+010358,parroquia,Zhidmad
+010359,parroquia,Luis Cordero Vega
+010360,parroquia,Simón Bolívar
+010450,parroquia,Nabón
+010451,parroquia,Cochapata
+010452,parroquia,El Progreso
+010453,parroquia,Las Nieves
+010550,parroquia,Paute
+010552,parroquia,Bulán
+010553,parroquia,Chicán
+010554,parroquia,El Cabo
+010556,parroquia,Guarainag
+010559,parroquia,San Cristóbal
+010561,parroquia,Tomebamba
+010562,parroquia,Dug Dug
+010650,parroquia,Pucará
+010652,parroquia,San Rafael de Sharug
+010750,parroquia,San Fernando
+010751,parroquia,Chumblín
+010850,parroquia,Santa Isabel
+010851,parroquia,Abdón Calderón
+010852,parroquia,El Carmen de Pijilí
+010853,parroquia,Shaglli
+010854,parroquia,San Salvador de Cañaribamba
+010950,parroquia,Sígsig
+010951,parroquia,Cuchil
+010952,parroquia,Jima
+010953,parroquia,Güel
+010954,parroquia,Ludo
+010955,parroquia,San Bartolomé
+010956,parroquia,San José de Raranga
+011050,parroquia,San Felipe de Oña
+011051,parroquia,Susudel
+011150,parroquia,Chordeleg
+011151,parroquia,Principal
+011152,parroquia,La Unión
+011153,parroquia,Luis Galarza Orellana
+011154,parroquia,San Martín de Puzhio
+011250,parroquia,El Pan
+011253,parroquia,San Vicente
+011350,parroquia,Sevilla de Oro
+011351,parroquia,Amaluza
+011352,parroquia,Palmas
+011450,parroquia,Guachapala
+011550,parroquia,Camilo Ponce Enríquez
+020101,parroquia,Ángel Polibio Cháves
+020102,parroquia,Gabriel Ignacio Veintimilla
+020103,parroquia,Guanujo
+020151,parroquia,Facundo Vela
+020153,parroquia,Julio E. Moreno
+020155,parroquia,Salinas
+020156,parroquia,San Lorenzo
+020157,parroquia,San Simón
+020158,parroquia,Santa Fe
+020159,parroquia,Simiátug
+020160,parroquia,San Luis de Pambil
+020250,parroquia,Chillanes
+020251,parroquia,San José del Tambo
+020350,parroquia,San José de Chimbo
+020351,parroquia,Asunción
+020353,parroquia,La Magdalena
+020354,parroquia,San Sebastián
+020355,parroquia,Telimbela
+020450,parroquia,Echeandía
+020550,parroquia,San Miguel
+020551,parroquia,Balsapamba
+020552,parroquia,Bilován
+020553,parroquia,Régulo de Mora
+020554,parroquia,San Pablo
+020555,parroquia,Santiago
+020556,parroquia,San Vicente
+020650,parroquia,Caluma
+020701,parroquia,Las Mercedes
+020702,parroquia,Las Naves
+030101,parroquia,Aurelio Bayas Martínez
+030102,parroquia,Azogues
+030103,parroquia,Borrero
+030104,parroquia,San Francisco
+030151,parroquia,Cojitambo
+030153,parroquia,Guapán
+030154,parroquia,Javier Loyola
+030155,parroquia,Luis Cordero
+030156,parroquia,Pindilig
+030157,parroquia,Rivera
+030158,parroquia,San Miguel
+030160,parroquia,Taday
+030250,parroquia,Biblián
+030251,parroquia,Nazón
+030252,parroquia,San Francisco de Sageo
+030253,parroquia,Turupamba
+030254,parroquia,Jerusalén
+030350,parroquia,Cañar
+030351,parroquia,Chontamarca
+030352,parroquia,Chorocopte
+030353,parroquia,General Morales
+030354,parroquia,Gualleturo
+030355,parroquia,Honorato Vásquez
+030356,parroquia,Ingapirca
+030357,parroquia,Juncal
+030358,parroquia,San Antonio
+030361,parroquia,Zhud
+030362,parroquia,Ventura
+030363,parroquia,Ducur
+030450,parroquia,La Troncal
+030451,parroquia,Manuel J. Calle
+030452,parroquia,Pancho Negro
+030550,parroquia,El Tambo
+030650,parroquia,Déleg
+030651,parroquia,Solano
+030750,parroquia,Suscal
+040101,parroquia,González Suárez
+040102,parroquia,Tulcán
+040151,parroquia,El Carmelo
+040153,parroquia,Julio Andrade
+040154,parroquia,Maldonado
+040155,parroquia,Pioter
+040156,parroquia,Tobar Donoso
+040157,parroquia,Tufiño
+040158,parroquia,Urbina
+040159,parroquia,El Chical
+040161,parroquia,Santa Martha de Cuba
+040250,parroquia,Bolívar
+040251,parroquia,García Moreno
+040252,parroquia,Los Andes
+040253,parroquia,Monte Olivo
+040254,parroquia,San Vicente de Pusir
+040255,parroquia,San Rafael
+040301,parroquia,El Ángel
+040302,parroquia,27 de Septiembre
+040351,parroquia,El Goaltal
+040352,parroquia,La Libertad
+040353,parroquia,San Isidro
+040450,parroquia,Mira
+040451,parroquia,Concepción
+040452,parroquia,Jijón y Caamaño
+040453,parroquia,Juan Montalvo
+040501,parroquia,González Suárez
+040502,parroquia,San José
+040551,parroquia,Cristóbal Colón
+040552,parroquia,Chitán de Navarrete
+040553,parroquia,Fernández Salvador
+040554,parroquia,La Paz
+040555,parroquia,Piartal
+040650,parroquia,Huaca
+040651,parroquia,Mariscal Sucre
+050101,parroquia,Eloy Alfaro (San Felipe)
+050102,parroquia,Ignacio Flores (Parque Flores)
+050103,parroquia,Juan Montalvo (San Sebastián)
+050104,parroquia,La Matriz
+050105,parroquia,San Buenaventura
+050151,parroquia,Aláquez
+050152,parroquia,Belisario Quevedo
+050153,parroquia,Guaytacama
+050154,parroquia,Joseguango Bajo
+050156,parroquia,Mulaló
+050157,parroquia,Once de Noviembre
+050158,parroquia,Poaló
+050159,parroquia,San Juan de Pastocalle
+050161,parroquia,Tanicuchí
+050162,parroquia,Toacaso
+050201,parroquia,El Carmen
+050202,parroquia,La Maná
+050203,parroquia,El Triunfo
+050251,parroquia,Guasaganda
+050252,parroquia,Pucayacu
+050350,parroquia,El Corazón
+050351,parroquia,Moraspungo
+050352,parroquia,Pinllopata
+050353,parroquia,Ramón Campaña
+050450,parroquia,Pujilí
+050451,parroquia,Angamarca
+050453,parroquia,Guangaje
+050455,parroquia,La Victoria
+050456,parroquia,Pilaló
+050457,parroquia,Tingo
+050458,parroquia,Zumbahua
+050550,parroquia,San Miguel
+050551,parroquia,Antonio José Holguín
+050552,parroquia,Cusubamba
+050553,parroquia,Mulalillo
+050554,parroquia,Mulliquindil
+050555,parroquia,Pansaleo
+050650,parroquia,Saquisilí
+050651,parroquia,Canchagua
+050652,parroquia,Chantilín
+050653,parroquia,Cochapamba
+050750,parroquia,Sigchos
+050751,parroquia,Chugchillán
+050752,parroquia,Isinlivi
+050753,parroquia,Las Pampas
+050754,parroquia,Palo Quemado
+060101,parroquia,Lizarzaburu
+060102,parroquia,Maldonado
+060103,parroquia,Velasco
+060104,parroquia,Veloz
+060105,parroquia,Yaruquíes
+060151,parroquia,Cacha
+060152,parroquia,Calpi
+060153,parroquia,Cubijíes
+060154,parroquia,Flores
+060155,parroquia,Licán
+060156,parroquia,Licto
+060157,parroquia,Pungalá
+060158,parroquia,Punín
+060159,parroquia,Quimiag
+060160,parroquia,San Juan
+060161,parroquia,San Luis
+060250,parroquia,Alausí
+060251,parroquia,Achupallas
+060253,parroquia,Guasuntos
+060254,parroquia,Huigra
+060255,parroquia,Multitud
+060256,parroquia,Pistishi
+060257,parroquia,Pumallacta
+060258,parroquia,Sevilla
+060259,parroquia,Sibambe
+060260,parroquia,Tixán
+060301,parroquia,Cajabamba
+060302,parroquia,Sicalpa
+060351,parroquia,Cañi
+060352,parroquia,Columbe
+060353,parroquia,Juan de Velasco
+060354,parroquia,Santiago de Quito
+060450,parroquia,Chambo
+060550,parroquia,Chunchi
+060551,parroquia,Capzol
+060552,parroquia,Compud
+060553,parroquia,Gonzol
+060554,parroquia,Llagos
+060650,parroquia,Guamote
+060651,parroquia,Cebadas
+060652,parroquia,Palmira
+060701,parroquia,El Rosario
+060702,parroquia,La Matriz
+060751,parroquia,Guanando
+060752,parroquia,Ilapo
+060753,parroquia,La Providencia
+060754,parroquia,San Andrés
+060755,parroquia,San Gerardo
+060756,parroquia,San Isidro de Patulú
+060757,parroquia,San José del Chazo
+060758,parroquia,Santa Fé de Galán
+060759,parroquia,Valparaiso
+060850,parroquia,Pallatanga
+060950,parroquia,Penipe
+060951,parroquia,El Altar
+060952,parroquia,Matus
+060953,parroquia,Puela
+060954,parroquia,San Antonio de Bayushig
+060955,parroquia,La Candelaria
+060956,parroquia,Bilbao
+061050,parroquia,Cumandá
+070101,parroquia,La Providencia
+070102,parroquia,Machala
+070103,parroquia,Puerto Bolívar
+070104,parroquia,Nueve de Mayo
+070105,parroquia,El Cambio
+070152,parroquia,El Retiro
+070250,parroquia,Arenillas
+070251,parroquia,Chacras
+070254,parroquia,Palmales
+070255,parroquia,Carcabón
+070256,parroquia,La Cuca
+070350,parroquia,Paccha
+070351,parroquia,Ayapamba
+070352,parroquia,Cordoncillo
+070353,parroquia,Milagro
+070354,parroquia,San José
+070355,parroquia,San Juan de Cerro Azul
+070450,parroquia,Balsas
+070451,parroquia,Bellamaría
+070550,parroquia,Chilla
+070650,parroquia,El Guabo
+070651,parroquia,Barbones
+070652,parroquia,La Iberia
+070653,parroquia,Tendales
+070654,parroquia,Río Bonito
+070701,parroquia,Ecuador
+070702,parroquia,El Paraíso
+070703,parroquia,Hualtaco
+070704,parroquia,Milton Reyes
+070705,parroquia,Unión Lojana
+070850,parroquia,Marcabelí
+070851,parroquia,El Ingenio
+070901,parroquia,Bolívar
+070902,parroquia,Loma de Franco
+070903,parroquia,Ochoa León (Matriz)
+070904,parroquia,Tres Cerritos
+070951,parroquia,Buenavista
+070952,parroquia,Casacay
+070953,parroquia,La Peaña
+070954,parroquia,Progreso
+070955,parroquia,Uzhcurrumi
+070956,parroquia,Cañaquemada
+071001,parroquia,La Matriz
+071002,parroquia,La Susaya
+071003,parroquia,Piñas Grande
+071051,parroquia,Capiro
+071052,parroquia,La Bocana
+071053,parroquia,Moromoro
+071054,parroquia,Piedras
+071055,parroquia,San Roque
+071056,parroquia,Saracay
+071150,parroquia,Portovelo
+071151,parroquia,Curtincapa
+071152,parroquia,Morales
+071153,parroquia,Salatí
+071201,parroquia,Santa Rosa
+071202,parroquia,Puerto Jelí
+071203,parroquia,Balneario Jambelí (Satélite)
+071204,parroquia,Jumón (Satélite)
+071205,parroquia,Nuevo Santa Rosa
+071251,parroquia,Bellavista
+071252,parroquia,Jambelí
+071253,parroquia,La Avanzada
+071254,parroquia,San Antonio
+071255,parroquia,Torata
+071256,parroquia,Victoria
+071257,parroquia,Bellamaría
+071350,parroquia,Zaruma
+071351,parroquia,Abañín
+071352,parroquia,Arcapamba
+071353,parroquia,Guanazán
+071354,parroquia,Guizhaguiña
+071355,parroquia,Huertas
+071356,parroquia,Malvas
+071357,parroquia,Muluncay Grande
+071358,parroquia,Sinsao
+071359,parroquia,Salvias
+071401,parroquia,La Victoria
+071402,parroquia,Platanillos
+071403,parroquia,Valle Hermoso
+071451,parroquia,La Libertad
+071452,parroquia,El Paraíso
+071453,parroquia,San Isidro
+080101,parroquia,Bartolomé Ruiz (César Franco Carrión)
+080102,parroquia,5 de Agosto
+080103,parroquia,Esmeraldas
+080104,parroquia,Luis Tello (Las Palmas)
+080105,parroquia,Simón Plata Torres
+080152,parroquia,Camarones
+080153,parroquia,Coronel Carlos Concha Torres
+080154,parroquia,Chinca
+080159,parroquia,Majua
+080163,parroquia,San Mateo
+080165,parroquia,Tabiazo
+080166,parroquia,Tachina
+080168,parroquia,Vuelta Larga
+080250,parroquia,Valdez
+080251,parroquia,Anchayacu
+080252,parroquia,Atahualpa
+080253,parroquia,Borbón
+080254,parroquia,La Tola
+080255,parroquia,Luis Vargas Torres
+080256,parroquia,Maldonado
+080257,parroquia,Pampanal de Bolívar
+080258,parroquia,San Francisco de Onzole
+080259,parroquia,Santo Domingo de Onzole
+080260,parroquia,Selva Alegre
+080261,parroquia,Telembí
+080262,parroquia,Colón Eloy del María
+080263,parroquia,San José de Cayapas
+080264,parroquia,Timbiré
+080265,parroquia,Santa Lucía de las Peñas
+080350,parroquia,Muisne
+080351,parroquia,Bolívar
+080352,parroquia,Daule
+080353,parroquia,Galera
+080354,parroquia,Quingue
+080355,parroquia,Sálima
+080356,parroquia,San Francisco
+080357,parroquia,San Gregorio
+080358,parroquia,San José de Chamanga
+080450,parroquia,Rosa Zárate
+080451,parroquia,Cube
+080452,parroquia,Chura
+080453,parroquia,Malimpia
+080454,parroquia,Viche
+080455,parroquia,La Unión
+080550,parroquia,San Lorenzo
+080551,parroquia,Alto Tambo
+080552,parroquia,Ancón
+080553,parroquia,Calderón
+080554,parroquia,Carondelet
+080555,parroquia,5 de Junio
+080556,parroquia,Concepción
+080557,parroquia,Mataje
+080558,parroquia,San Javier de Cachaví
+080559,parroquia,Santa Rita
+080560,parroquia,Tambillo
+080561,parroquia,Tululbí
+080562,parroquia,Urbina
+080650,parroquia,Atacames
+080651,parroquia,La Unión
+080652,parroquia,Súa
+080653,parroquia,Tonchigüe
+080654,parroquia,Tonsupa
+080750,parroquia,Rioverde
+080751,parroquia,Chontaduro
+080752,parroquia,Chumundé
+080753,parroquia,Lagarto
+080754,parroquia,Montalvo
+080755,parroquia,Rocafuerte
+090101,parroquia,Ayacucho
+090102,parroquia,Bolívar (Sagrario)
+090103,parroquia,Carbo (Concepción)
+090104,parroquia,Febres Cordero
+090105,parroquia,García Moreno
+090106,parroquia,Letamendi
+090107,parroquia,Nueve de Octubre
+090108,parroquia,Olmedo (San Alejo)
+090109,parroquia,Roca
+090110,parroquia,Rocafuerte
+090111,parroquia,Sucre
+090112,parroquia,Tarqui
+090113,parroquia,Urdaneta
+090114,parroquia,Ximena
+090115,parroquia,Pascuales
+090152,parroquia,Juan Gómez Rendón
+090153,parroquia,Morro
+090156,parroquia,Posorja
+090157,parroquia,Puná
+090158,parroquia,Tenguel
+090250,parroquia,Alfredo Baquerizo Moreno (Juján)
+090350,parroquia,Balao
+090450,parroquia,Balzar
+090550,parroquia,Colimes
+090551,parroquia,San Jacinto
+090601,parroquia,Daule
+090602,parroquia,La Aurora (Satélite)
+090603,parroquia,Banife
+090604,parroquia,Emiliano Caicedo Marcos
+090605,parroquia,Magro
+090606,parroquia,Padre Juan Bautista Aguirre
+090607,parroquia,Santa Clara
+090608,parroquia,Vicente Piedrahita
+090652,parroquia,Juan Bautista Aguirre
+090653,parroquia,Laurel
+090654,parroquia,Limonal
+090656,parroquia,Los Lojas
+090701,parroquia,Eloy Alfaro (Durán)
+090702,parroquia,El Recreo
+090703,parroquia,Divino Niño
+090850,parroquia,Velasco Ibarra
+090851,parroquia,Guayas
+090852,parroquia,El Rosario
+090950,parroquia,El Triunfo
+091001,parroquia,Camilo Andrade
+091002,parroquia,Eloy Alfaro
+091003,parroquia,Chirijos
+091004,parroquia,Coronel Enrique Valdez
+091005,parroquia,Rosa María
+091006,parroquia,José María Velasco Ibarra
+091007,parroquia,Vicente Rocafuerte
+091008,parroquia,Ernesto Seminario
+091009,parroquia,Las Piñas
+091051,parroquia,Chobo
+091053,parroquia,Mariscal Sucre
+091054,parroquia,Roberto Astudillo
+091150,parroquia,Naranjal
+091151,parroquia,Jesús María
+091152,parroquia,San Carlos
+091153,parroquia,Santa Rosa de Flandes
+091154,parroquia,Taura
+091250,parroquia,Naranjito
+091350,parroquia,Palestina
+091450,parroquia,Pedro Carbo
+091451,parroquia,Valle de la Virgen
+091452,parroquia,Sabanilla
+091601,parroquia,Samborondón
+091602,parroquia,La Puntilla (Satélite)
+091651,parroquia,Tarifa
+091850,parroquia,Santa Lucía
+091901,parroquia,Bocana
+091902,parroquia,Candilejos
+091903,parroquia,Central
+091904,parroquia,Paraíso
+091905,parroquia,San Mateo
+091951,parroquia,General Vernaza
+091952,parroquia,La Victoria
+091953,parroquia,Junquillal
+092050,parroquia,San Jacinto de Yaguachi
+092053,parroquia,General Pedro J. Montero
+092055,parroquia,Yaguachi Viejo
+092056,parroquia,Virgen de Fátima
+092150,parroquia,General Villamil
+092250,parroquia,Simón Bolívar
+092251,parroquia,Coronel Lorenzo de Garaycoa
+092350,parroquia,Coronel Marcelino Maridueña
+092450,parroquia,Lomas de Sargentillo
+092550,parroquia,Narcisa de Jesús
+092750,parroquia,General Antonio Elizalde
+092850,parroquia,Isidro Ayora
+100101,parroquia,Caranqui
+100102,parroquia,Guayaquil de Alpachaca
+100103,parroquia,Sagrario
+100104,parroquia,San Francisco
+100105,parroquia,La Dolorosa del Priorato
+100151,parroquia,Ambuquí
+100152,parroquia,Angochagua
+100153,parroquia,La Carolina
+100154,parroquia,La Esperanza
+100155,parroquia,Lita
+100156,parroquia,Salinas
+100157,parroquia,San Antonio
+100201,parroquia,Andrade Marín (Lourdes)
+100202,parroquia,Atuntaqui
+100251,parroquia,Imbaya
+100252,parroquia,San Francisco de Natabuela
+100253,parroquia,San José de Chaltura
+100254,parroquia,San Roque
+100301,parroquia,Sagrario
+100302,parroquia,San Francisco
+100351,parroquia,Apuela
+100352,parroquia,García Moreno
+100353,parroquia,Imantag
+100354,parroquia,Peñaherrera
+100355,parroquia,Plaza Gutiérrez
+100356,parroquia,Quiroga
+100357,parroquia,Seis de Julio de Cuellaje
+100358,parroquia,Vacas Galindo
+100401,parroquia,Jordán
+100402,parroquia,San Luis
+100451,parroquia,Dr. Miguel Egas Cabezas
+100452,parroquia,Eugenio Espejo
+100453,parroquia,González Suárez
+100454,parroquia,Pataquí
+100455,parroquia,San José de Quichinche
+100456,parroquia,San Juan de Ilumán
+100457,parroquia,San Pablo
+100458,parroquia,San Rafael
+100459,parroquia,Selva Alegre
+100550,parroquia,Pimampiro
+100551,parroquia,Chugá
+100552,parroquia,Mariano Acosta
+100553,parroquia,San Francisco de Sigsipamba
+100650,parroquia,Urcuquí
+100651,parroquia,Cahuasquí
+100652,parroquia,La Merced de Buenos Aires
+100653,parroquia,Pablo Arenas
+100654,parroquia,San Blas
+100655,parroquia,Tumbabiro
+110101,parroquia,El Sagrario
+110102,parroquia,San Sebastián
+110103,parroquia,Sucre
+110104,parroquia,Valle
+110105,parroquia,Carigán
+110106,parroquia,Punzara
+110151,parroquia,Chantaco
+110152,parroquia,Chuquiribamba
+110153,parroquia,El Cisne
+110154,parroquia,Gualel
+110155,parroquia,Jimbilla
+110156,parroquia,Malacatos
+110157,parroquia,San Lucas
+110158,parroquia,San Pedro de Vilcabamba
+110159,parroquia,Santiago
+110160,parroquia,Taquil
+110161,parroquia,Vilcabamba
+110162,parroquia,Yangana
+110163,parroquia,Quinara
+110201,parroquia,Cariamanga
+110202,parroquia,Chile
+110203,parroquia,San Vicente
+110251,parroquia,Colaisaca
+110252,parroquia,El Lucero
+110253,parroquia,Utuana
+110254,parroquia,Sanguillín
+110301,parroquia,Catamayo
+110302,parroquia,San José
+110351,parroquia,El Tambo
+110352,parroquia,Guayquichuma
+110353,parroquia,San Pedro de la Bendita
+110354,parroquia,Zambi
+110450,parroquia,Celica
+110451,parroquia,Cruzpamba
+110455,parroquia,Pózul
+110456,parroquia,Sabanilla
+110457,parroquia,Teniente Maximiliano Rodríguez Loaiza
+110550,parroquia,Chaguarpamba
+110551,parroquia,Buenavista
+110552,parroquia,El Rosario
+110553,parroquia,Santa Rufina
+110554,parroquia,Amarillos
+110650,parroquia,Amaluza
+110651,parroquia,Bellavista
+110652,parroquia,Jimbura
+110653,parroquia,Santa Teresita
+110654,parroquia,27 de Abril
+110655,parroquia,El Ingenio
+110656,parroquia,El Airo
+110750,parroquia,Gonzanamá
+110751,parroquia,Changaimina
+110753,parroquia,Nambacola
+110754,parroquia,Purunuma
+110756,parroquia,Sacapalca
+110801,parroquia,General Eloy Alfaro (San Sebastián)
+110802,parroquia,Macará (Manuel Enrique Rengel Suquilanda)
+110851,parroquia,Larama
+110852,parroquia,La Victoria
+110853,parroquia,Sabiango
+110901,parroquia,Catacocha
+110902,parroquia,Lourdes
+110951,parroquia,Cangonamá
+110952,parroquia,Guachanamá
+110954,parroquia,Lauro Guerrero
+110956,parroquia,Orianga
+110957,parroquia,San Antonio
+110958,parroquia,Casanga
+110959,parroquia,Yamana
+111050,parroquia,Alamor
+111051,parroquia,Ciano
+111052,parroquia,El Arenal
+111053,parroquia,El Limo
+111054,parroquia,Mercadillo
+111055,parroquia,Vicentino
+111150,parroquia,Saraguro
+111151,parroquia,El Paraíso de Celen
+111152,parroquia,El Tablón
+111153,parroquia,Lluzhapa
+111154,parroquia,Manú
+111155,parroquia,San Antonio de Qumbe
+111156,parroquia,San Pablo de Tenta
+111157,parroquia,San Sebastián de Yúluc
+111158,parroquia,Selva Alegre
+111159,parroquia,Urdaneta
+111160,parroquia,Sumaypamba
+111250,parroquia,Sozoranga
+111251,parroquia,Nueva Fátima
+111252,parroquia,Tacamoros
+111350,parroquia,Zapotillo
+111351,parroquia,Mangahurco
+111352,parroquia,Garzareal
+111353,parroquia,Limones
+111354,parroquia,Paletillas
+111355,parroquia,Bolaspamba
+111356,parroquia,Cazaderos
+111450,parroquia,Pindal
+111451,parroquia,Chaquinal
+111452,parroquia,12 de Diciembre
+111453,parroquia,Milagros
+111550,parroquia,Quilanga
+111551,parroquia,Fundochamba
+111552,parroquia,San Antonio de las Aradas
+111650,parroquia,Olmedo
+111651,parroquia,La Tingue
+120101,parroquia,Clemente Baquerizo
+120102,parroquia,Doctor Camilo Ponce
+120103,parroquia,Barreiro
+120104,parroquia,El Salto
+120152,parroquia,Caracol
+120153,parroquia,Febres Cordero
+120154,parroquia,Pimocha
+120155,parroquia,La Unión
+120250,parroquia,Baba
+120251,parroquia,Guare
+120252,parroquia,Isla de Bejucal
+120350,parroquia,Montalvo
+120351,parroquia,La Esmeralda
+120450,parroquia,Puebloviejo
+120451,parroquia,Puerto Pechiche
+120452,parroquia,San Juan
+120501,parroquia,Quevedo
+120502,parroquia,San Camilo
+120504,parroquia,Guayacán
+120505,parroquia,Nicolás Infante Díaz
+120506,parroquia,San Cristóbal
+120507,parroquia,Siete de Octubre
+120508,parroquia,24 de Mayo
+120509,parroquia,Venus del Río Quevedo
+120510,parroquia,Viva Alfaro
+120553,parroquia,San Carlos
+120555,parroquia,La Esperanza
+120650,parroquia,Catarama
+120651,parroquia,Ricaurte
+120701,parroquia,10 de Noviembre
+120702,parroquia,Ventanas
+120752,parroquia,Zapotal
+120753,parroquia,Chacarita
+120754,parroquia,Los Ángeles
+120801,parroquia,Balzar de Vinces
+120802,parroquia,Vinces Central
+120803,parroquia,San Lorenzo de Vinces
+120851,parroquia,Antonio Sotomayor
+120950,parroquia,Palenque
+121001,parroquia,San Jacinto de Buena Fe
+121002,parroquia,7 de Agosto
+121003,parroquia,11 de Octubre
+121051,parroquia,Patricia Pilar
+121101,parroquia,Valencia
+121102,parroquia,La Unión
+121103,parroquia,La Nueva Unión
+121250,parroquia,Mocache
+121350,parroquia,Quinsaloma
+130101,parroquia,Portoviejo
+130102,parroquia,12 de Marzo
+130103,parroquia,Colón
+130104,parroquia,Picoazá
+130105,parroquia,San Pablo
+130106,parroquia,Andrés de Vera
+130107,parroquia,Francisco Pacheco
+130108,parroquia,18 de Octubre
+130109,parroquia,Simón Bolívar
+130151,parroquia,Abdón Calderón
+130152,parroquia,Alhajuela
+130153,parroquia,Crucita
+130154,parroquia,Pueblo Nuevo
+130155,parroquia,Riochico
+130156,parroquia,San Plácido
+130157,parroquia,Chirijos
+130250,parroquia,Calceta
+130251,parroquia,Membrillo
+130252,parroquia,Quiroga
+130301,parroquia,Chone
+130302,parroquia,Santa Rita
+130351,parroquia,Boyacá
+130352,parroquia,Canuto
+130353,parroquia,Convento
+130354,parroquia,Chibunga
+130355,parroquia,Eloy Alfaro
+130356,parroquia,Ricaurte
+130357,parroquia,San Antonio
+130401,parroquia,El Carmen
+130402,parroquia,4 de Diciembre
+130451,parroquia,Wilfrido Loor Moreira
+130452,parroquia,San Pedro de Suma
+130453,parroquia,Santa María
+130454,parroquia,El Paraíso La 14
+130550,parroquia,Flavio Alfaro
+130551,parroquia,San Francisco de Novillo
+130552,parroquia,Zapallo
+130601,parroquia,Doctor Miguel Morán Lucio
+130602,parroquia,Manuel Inocencio Parrales y Guale
+130603,parroquia,San Lorenzo de Jipijapa
+130651,parroquia,América
+130652,parroquia,El Anegado
+130653,parroquia,Julcuy
+130654,parroquia,La Unión
+130656,parroquia,Membrillal
+130657,parroquia,Pedro Pablo Gómez
+130658,parroquia,Puerto Cayo
+130750,parroquia,Junín
+130801,parroquia,Los Esteros
+130802,parroquia,Manta
+130803,parroquia,San Mateo
+130804,parroquia,Tarqui
+130805,parroquia,Eloy Alfaro
+130806,parroquia,Urbimanta
+130851,parroquia,San Lorenzo
+130852,parroquia,Santa Marianita
+130901,parroquia,Aníbal San Andrés
+130902,parroquia,Montecristi
+130903,parroquia,El Colorado
+130904,parroquia,General Eloy Alfaro
+130905,parroquia,Leonidas Proaño
+130906,parroquia,Isabel Muentes
+130952,parroquia,La Pila
+131050,parroquia,Paján
+131051,parroquia,Campozano
+131052,parroquia,Cascol
+131053,parroquia,Guale
+131054,parroquia,Lascano
+131150,parroquia,Pichincha
+131151,parroquia,Barraganete
+131152,parroquia,San Sebastián
+131250,parroquia,Rocafuerte
+131251,parroquia,Sosote
+131301,parroquia,Santa Ana
+131302,parroquia,Lodana
+131351,parroquia,Ayacucho
+131352,parroquia,Honorato Vásquez
+131353,parroquia,La Unión
+131355,parroquia,San Pablo
+131401,parroquia,Bahía de Caráquez
+131402,parroquia,Leonidas Plaza Gutiérrez
+131453,parroquia,Charapotó
+131457,parroquia,San Isidro
+131550,parroquia,Tosagua
+131551,parroquia,Bachillero
+131552,parroquia,Ángel Pedro Giler
+131650,parroquia,Sucre
+131651,parroquia,Bellavista
+131652,parroquia,Noboa
+131653,parroquia,Arquitecto Sixto Durán Ballén
+131750,parroquia,Pedernales
+131751,parroquia,Cojimíes
+131752,parroquia,Diez de Agosto
+131753,parroquia,Atahualpa
+131850,parroquia,Olmedo
+131950,parroquia,Puerto López
+131951,parroquia,Machalilla
+131952,parroquia,Salango
+132050,parroquia,Jama
+132150,parroquia,Jaramijó
+132250,parroquia,San Vicente
+132251,parroquia,Canoa
+140150,parroquia,Macas
+140151,parroquia,Alshi
+140153,parroquia,General Proaño
+140156,parroquia,San Isidro
+140158,parroquia,Sinaí
+140160,parroquia,Zuña
+140162,parroquia,Cuchaentza
+140164,parroquia,Río Blanco
+140201,parroquia,Gualaquiza
+140202,parroquia,Mercedes Molina
+140251,parroquia,Amazonas
+140252,parroquia,Bermejos
+140253,parroquia,Bomboíza
+140254,parroquia,Chigüinda
+140255,parroquia,El Rosario
+140256,parroquia,Nueva Tarqui
+140257,parroquia,San Miguel de Cuyes
+140258,parroquia,El Ideal
+140350,parroquia,General Leonidas Plaza Gutiérrez
+140351,parroquia,Indanza
+140353,parroquia,San Antonio
+140356,parroquia,San Miguel de Conchay
+140357,parroquia,Santa Susana de Chiviaza
+140358,parroquia,Yunganza
+140450,parroquia,Palora
+140451,parroquia,Arapicos
+140452,parroquia,Cumandá
+140454,parroquia,Sangay
+140455,parroquia,16 de Agosto
+140550,parroquia,Santiago de Méndez
+140551,parroquia,Copal
+140552,parroquia,Chupianza
+140553,parroquia,Patuca
+140554,parroquia,San Luis de El Acho
+140556,parroquia,Tayuza
+140557,parroquia,San Francisco de Chinimbimi
+140650,parroquia,Sucúa
+140651,parroquia,Asunción
+140652,parroquia,Huambi
+140655,parroquia,Santa Marianita de Jesús
+140750,parroquia,Huamboya
+140751,parroquia,Chiguaza
+140850,parroquia,San Juan Bosco
+140851,parroquia,Pan de Azúcar
+140852,parroquia,San Carlos de Limón
+140853,parroquia,San Jacinto de Wakambeis
+140854,parroquia,Santiago de Pananza
+140950,parroquia,Taisha
+140951,parroquia,Huasaga
+140952,parroquia,Macuma
+140953,parroquia,Tuutinentsa
+140954,parroquia,Pumpuentsa
+141050,parroquia,Logroño
+141051,parroquia,Yaupi
+141052,parroquia,Shimpis
+141150,parroquia,Pablo Sexto
+141250,parroquia,Santiago
+141251,parroquia,San José de Morona
+141350,parroquia,Sevilla Don Bosco
+150150,parroquia,Tena
+150151,parroquia,Ahuano
+150153,parroquia,Chontapunta
+150154,parroquia,Pano
+150155,parroquia,Puerto Misahuallí
+150156,parroquia,Puerto Napo
+150157,parroquia,Tálag
+150158,parroquia,San Juan de Muyuna
+150350,parroquia,Archidona
+150352,parroquia,Cotundo
+150354,parroquia,San Pablo de Ushpayacu
+150356,parroquia,Hatun Sumaku
+150450,parroquia,El Chaco
+150451,parroquia,Gonzalo Díaz de Pineda
+150452,parroquia,Linares
+150453,parroquia,Oyacachi
+150454,parroquia,Santa Rosa
+150455,parroquia,Sardinas
+150750,parroquia,Baeza
+150751,parroquia,Cosanga
+150752,parroquia,Cuyuja
+150753,parroquia,Papallacta
+150754,parroquia,San Francisco de Borja
+150756,parroquia,Sumaco
+150950,parroquia,Carlos Julio Arosemena Tola
+160150,parroquia,Puyo
+160152,parroquia,Canelos
+160154,parroquia,Diez de Agosto
+160155,parroquia,Fátima
+160156,parroquia,Montalvo
+160157,parroquia,Pomona
+160158,parroquia,Río Corrientes
+160159,parroquia,Río Tigre
+160161,parroquia,Sarayacu
+160162,parroquia,Simón Bolívar
+160163,parroquia,Tarqui
+160164,parroquia,Teniente Hugo Ortiz
+160165,parroquia,Veracruz
+160166,parroquia,El Triunfo
+160167,parroquia,Shuar Pastaza
+160250,parroquia,Mera
+160251,parroquia,Madre Tierra
+160252,parroquia,Shell
+160350,parroquia,Santa Clara
+160351,parroquia,San José
+160450,parroquia,Arajuno
+160451,parroquia,Curaray
+170101,parroquia,Belisario Quevedo
+170102,parroquia,Carcelén
+170103,parroquia,Centro Histórico
+170104,parroquia,Cochapamba
+170105,parroquia,Comité del Pueblo
+170106,parroquia,Cotocollao
+170107,parroquia,Chilibulo
+170108,parroquia,Chillogallo
+170109,parroquia,Chimbacalle
+170110,parroquia,El Condado
+170111,parroquia,Guamaní
+170112,parroquia,Iñaquito
+170113,parroquia,Itchimbia
+170114,parroquia,Jipijapa
+170115,parroquia,Kennedy
+170116,parroquia,La Argelia
+170117,parroquia,La Concepción
+170118,parroquia,La Ecuatoriana
+170119,parroquia,La Ferroviaria
+170120,parroquia,La Libertad
+170121,parroquia,La Magdalena
+170122,parroquia,La Mena
+170123,parroquia,Mariscal Sucre
+170124,parroquia,Ponceano
+170125,parroquia,Puengasí
+170126,parroquia,Quitumbe
+170127,parroquia,Rumipamba
+170128,parroquia,San Bartolo
+170129,parroquia,San Isidro del Inca
+170130,parroquia,San Juan
+170131,parroquia,Solanda
+170132,parroquia,Turubamba
+170151,parroquia,Alangasí
+170152,parroquia,Amaguaña
+170153,parroquia,Atahualpa
+170154,parroquia,Calacalí
+170155,parroquia,Calderón
+170156,parroquia,Conocoto
+170157,parroquia,Cumbayá
+170158,parroquia,Chavezpamba
+170159,parroquia,Checa
+170160,parroquia,El Quinche
+170161,parroquia,Gualea
+170162,parroquia,Guangopolo
+170163,parroquia,Guayllabamba
+170164,parroquia,La Merced
+170165,parroquia,Llano Chico
+170166,parroquia,Lloa
+170168,parroquia,Nanegal
+170169,parroquia,Nanegalito
+170170,parroquia,Nayón
+170171,parroquia,Nono
+170172,parroquia,Pacto
+170174,parroquia,Perucho
+170175,parroquia,Pifo
+170176,parroquia,Píntag
+170177,parroquia,Pomasqui
+170178,parroquia,Puéllaro
+170179,parroquia,Puembo
+170180,parroquia,San Antonio
+170181,parroquia,San José de Minas
+170183,parroquia,Tababela
+170184,parroquia,Tumbaco
+170185,parroquia,Yaruquí
+170186,parroquia,Zámbiza
+170250,parroquia,Cayambe
+170251,parroquia,Ascázubi
+170252,parroquia,Cangahua
+170253,parroquia,Olmedo
+170254,parroquia,Otón
+170255,parroquia,Santa Rosa de Cuzubamba
+170256,parroquia,San José de Ayora
+170257,parroquia,Juan Montalvo
+170350,parroquia,Machachi
+170351,parroquia,Aloag
+170352,parroquia,Aloasí
+170353,parroquia,Cutuglahua
+170354,parroquia,El Chaupi
+170355,parroquia,Manuel Cornejo Astorga
+170356,parroquia,Tambillo
+170357,parroquia,Uyumbicho
+170450,parroquia,Tabacundo
+170451,parroquia,La Esperanza
+170452,parroquia,Malchinguí
+170453,parroquia,Tocachi
+170454,parroquia,Tupigachi
+170501,parroquia,Sangolquí
+170502,parroquia,San Pedro de Taboada
+170503,parroquia,San Rafael
+170504,parroquia,Fajardo
+170551,parroquia,Cotogchoa
+170552,parroquia,Rumipamba
+170750,parroquia,San Miguel de los Bancos
+170751,parroquia,Mindo
+170850,parroquia,Pedro Vicente Maldonado
+170950,parroquia,Puerto Quito
+180101,parroquia,Atocha-Ficoa
+180102,parroquia,Celiano Monge
+180103,parroquia,Huachi Chico
+180104,parroquia,Huachi Loreto
+180105,parroquia,La Merced
+180106,parroquia,La Península
+180107,parroquia,Matriz
+180108,parroquia,Pishilata
+180109,parroquia,San Francisco
+180151,parroquia,Ambatillo
+180152,parroquia,Atahualpa
+180153,parroquia,Augusto N. Martínez
+180154,parroquia,Constantino Fernández
+180155,parroquia,Huachi Grande
+180156,parroquia,Izamba
+180157,parroquia,Juan Benigno Vela
+180158,parroquia,Montalvo
+180159,parroquia,Pasa
+180160,parroquia,Picaihua
+180161,parroquia,Pilagüín
+180162,parroquia,Quisapincha
+180163,parroquia,San Bartolomé de Pinllo
+180164,parroquia,San Fernando
+180165,parroquia,Santa Rosa
+180166,parroquia,Totoras
+180167,parroquia,Cunchibamba
+180168,parroquia,Unamuncho
+180250,parroquia,Baños
+180251,parroquia,Lligua
+180252,parroquia,Río Negro
+180253,parroquia,Río Verde
+180254,parroquia,Ulba
+180350,parroquia,Cevallos
+180450,parroquia,Mocha
+180451,parroquia,Pinguilí
+180550,parroquia,Patate
+180551,parroquia,El Triunfo
+180552,parroquia,Los Andes
+180553,parroquia,Sucre
+180650,parroquia,Quero
+180651,parroquia,Rumipamba
+180652,parroquia,Yanayacu Mochapata
+180701,parroquia,Pelileo
+180702,parroquia,Pelileo Grande
+180751,parroquia,Benítez
+180752,parroquia,Bolívar
+180753,parroquia,Cotaló
+180754,parroquia,Chiquicha
+180755,parroquia,El Rosario
+180756,parroquia,García Moreno
+180757,parroquia,Guambaló
+180758,parroquia,Salasaca
+180801,parroquia,Ciudad Nueva
+180802,parroquia,Píllaro
+180851,parroquia,Baquerizo Moreno
+180852,parroquia,Emilio María Terán
+180853,parroquia,Marcos Espinel
+180854,parroquia,Presidente Urbina
+180855,parroquia,San Andrés
+180856,parroquia,San José de Poaló
+180857,parroquia,San Miguelito
+180950,parroquia,Tisaleo
+180951,parroquia,Quinchicoto
+190101,parroquia,El Limón
+190102,parroquia,Zamora
+190151,parroquia,Cumbaratza
+190152,parroquia,Guadalupe
+190153,parroquia,Imbana
+190155,parroquia,Sabanilla
+190156,parroquia,Timbara
+190158,parroquia,San Carlos de las Minas
+190250,parroquia,Zumba
+190251,parroquia,Chito
+190252,parroquia,El Chorro
+190254,parroquia,La Chonta
+190256,parroquia,Pucapamba
+190259,parroquia,San Andrés
+190350,parroquia,Guayzimi
+190351,parroquia,Zurmi
+190352,parroquia,Nuevo Paraíso
+190353,parroquia,Nankais
+190450,parroquia,28 de Mayo
+190451,parroquia,La Paz
+190452,parroquia,Tutupali
+190550,parroquia,Yantzaza
+190551,parroquia,Chicaña
+190553,parroquia,Los Encuentros
+190650,parroquia,El Pangui
+190651,parroquia,El Guisme
+190652,parroquia,Pachicutza
+190653,parroquia,Tundayme
+190750,parroquia,Zumbi
+190752,parroquia,Triunfo Dorado
+190753,parroquia,Panguintza
+190850,parroquia,Palanda
+190851,parroquia,El Porvenir del Carmen
+190852,parroquia,San Francisco del Vergel
+190853,parroquia,Valladolid
+190854,parroquia,La Canela
+190950,parroquia,Paquisha
+190951,parroquia,Bellavista
+190952,parroquia,Nuevo Quito
+200150,parroquia,Puerto Baquerizo Moreno
+200151,parroquia,El Progreso
+200152,parroquia,Isla Santa María Floreana
+200250,parroquia,Puerto Villamil
+200251,parroquia,Tomás de Berlanga
+200350,parroquia,Puerto Ayora
+200351,parroquia,Bella Vista
+200352,parroquia,Santa Rosa
+210150,parroquia,Nueva Loja
+210152,parroquia,Dureno
+210153,parroquia,General Farfán
+210155,parroquia,El Eno
+210156,parroquia,Pacayacu
+210157,parroquia,Jambelí
+210158,parroquia,Santa Cecilia
+210160,parroquia,10 de Agosto
+210250,parroquia,Lumbaquí
+210251,parroquia,El Reventador
+210252,parroquia,Gonzalo Pizarro
+210254,parroquia,Puerto Libre
+210350,parroquia,Puerto El Carmen de Putumayo
+210351,parroquia,Palma Roja
+210352,parroquia,Puerto Bolívar
+210353,parroquia,Puerto Rodríguez
+210354,parroquia,Santa Elena
+210355,parroquia,Sansahuari
+210450,parroquia,Shushufindi
+210451,parroquia,Limoncocha
+210452,parroquia,Pañacocha
+210453,parroquia,San Roque
+210454,parroquia,San Pedro de los Cofánes
+210455,parroquia,Siete de Julio
+210456,parroquia,La Magdalena
+210457,parroquia,La Primavera
+210550,parroquia,La Bonita
+210551,parroquia,El Playón de San Francisco
+210552,parroquia,La Sofía
+210553,parroquia,Rosa Florida
+210554,parroquia,Santa Bárbara
+210650,parroquia,El Dorado de Cascales
+210651,parroquia,Santa Rosa de Sucumbíos
+210652,parroquia,Sevilla
+210653,parroquia,Nueva Troncal
+210750,parroquia,Tarapoa
+210751,parroquia,Cuyabeno
+210752,parroquia,Aguas Negras
+220150,parroquia,El Coca (Puerto Francisco de Orellana)
+220151,parroquia,Dayuma
+220152,parroquia,Taracoa
+220153,parroquia,Alejandro Labaka
+220154,parroquia,El Dorado
+220155,parroquia,El Edén
+220156,parroquia,García Moreno
+220157,parroquia,Inés Arango
+220158,parroquia,La Belleza
+220159,parroquia,Nuevo Paraíso
+220160,parroquia,San José de Guayusa
+220161,parroquia,San Luis de Armenia
+220201,parroquia,Nuevo Rocafuerte
+220202,parroquia,Tiputini
+220251,parroquia,Capitán Augusto Rivadeneyra
+220252,parroquia,Cononaco
+220253,parroquia,Santa María de Huiririma
+220255,parroquia,Yasuní
+220350,parroquia,La Joya de los Sachas
+220351,parroquia,Enokanqui
+220352,parroquia,Pompeya
+220353,parroquia,San Carlos
+220354,parroquia,San Sebastián del Coca
+220355,parroquia,Lago San Pedro
+220356,parroquia,Rumipamba
+220357,parroquia,Tres de Noviembre
+220358,parroquia,Unión Milagreña
+220450,parroquia,Loreto
+220451,parroquia,Ávila
+220452,parroquia,Puerto Murialdo
+220453,parroquia,San José de Payamino
+220454,parroquia,San José de Dahuano
+220455,parroquia,San Vicente de Huaticocha
+230101,parroquia,Abraham Calazacón
+230102,parroquia,Bombolí
+230103,parroquia,Chiguilpe
+230104,parroquia,Río Toachi
+230105,parroquia,Río Verde
+230106,parroquia,Santo Domingo de los Colorados
+230107,parroquia,Zaracay
+230151,parroquia,Alluriquín
+230152,parroquia,Puerto Limón
+230153,parroquia,Luz de América
+230154,parroquia,San Jacinto del Búa
+230155,parroquia,Valle Hermoso
+230156,parroquia,El Esfuerzo
+230157,parroquia,Santa María del Toachi
+230250,parroquia,La Concordia
+230251,parroquia,Monterrey
+230252,parroquia,La Villegas
+230253,parroquia,Plan Piloto
+240101,parroquia,Ballenita
+240102,parroquia,Santa Elena
+240151,parroquia,Atahualpa
+240152,parroquia,Colonche
+240153,parroquia,Chanduy
+240154,parroquia,Manglaralto
+240155,parroquia,Simón Bolívar
+240156,parroquia,San José de Ancón
+240250,parroquia,La Libertad
+240301,parroquia,Carlos Espinoza Larrea
+240302,parroquia,General Alberto Enríquez Gallo
+240303,parroquia,Vicente Rocafuerte
+240304,parroquia,Santa Rosa
+240351,parroquia,Anconcito
+240352,parroquia,José Luis Tamayo
