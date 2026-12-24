@@ -98,7 +98,7 @@ func explicar(err error) string {
 	case errors.As(err, &estado):
 		return fmt.Sprintf("La página respondió con el error %d.", estado.Codigo)
 	case errors.As(err, &certificado):
-		return "El certificado de seguridad de la página no es válido."
+		return "No se pudo comprobar el certificado de seguridad de la página."
 	case errors.Is(err, context.DeadlineExceeded), errors.As(err, &conexion) && conexion.Timeout():
 		return "La página tardó demasiado en responder."
 	case errors.Is(err, errCambio):

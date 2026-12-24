@@ -263,9 +263,9 @@ func TestMinisterioNoAbreLoDeOtrosMeses(t *testing.T) {
 
 func TestExplicarFallosDeConexion(t *testing.T) {
 	casos := map[string]error{
-		"El certificado de seguridad de la página no es válido.": fmt.Errorf("get: %w", &tls.CertificateVerificationError{Err: x509.UnknownAuthorityError{}}),
-		"La página tardó demasiado en responder.":                fmt.Errorf("get: %w", &net.OpError{Op: "dial", Err: context.DeadlineExceeded}),
-		"No se pudo abrir la página.":                            fmt.Errorf("get: %w", &net.OpError{Op: "dial", Err: fmt.Errorf("connection refused")}),
+		"No se pudo comprobar el certificado de seguridad de la página.": fmt.Errorf("get: %w", &tls.CertificateVerificationError{Err: x509.UnknownAuthorityError{}}),
+		"La página tardó demasiado en responder.":                        fmt.Errorf("get: %w", &net.OpError{Op: "dial", Err: context.DeadlineExceeded}),
+		"No se pudo abrir la página.":                                    fmt.Errorf("get: %w", &net.OpError{Op: "dial", Err: fmt.Errorf("connection refused")}),
 	}
 	for quiere, err := range casos {
 		if got := explicar(err); got != quiere {

@@ -12,6 +12,9 @@ reciba datos de la gente. Protege contra:
   muestra siempre como texto, nunca como HTML.
 - **Abuso de los sitios oficiales:** se identifica con su agente de usuario, respeta `robots.txt`
   (RFC 9309), espera 2 s entre peticiones al mismo sitio y no rodea comprobaciones ni bloqueos.
+- **Certificados incompletos:** si un sitio no manda el certificado intermedio, se baja de la dirección que
+  dice el propio certificado y se usa solo si lo firma una autoridad reconocida. La verificación nunca se
+  apaga.
 - **Avisos falsos o mal leídos:** cada corte enlaza a su original y guarda su huella SHA-256; lo dudoso no
   se publica como corte; la base rechaza horarios imposibles.
 - **Inyección SQL:** todas las consultas son parametrizadas.

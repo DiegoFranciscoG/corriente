@@ -91,7 +91,7 @@ func (c *Cliente) pedir(ctx context.Context, u *url.URL) (Descarga, error) {
 		return Descarga{}, err
 	}
 	req.Header.Set("User-Agent", AgenteUsuario)
-	resp, err := c.HTTP.Do(req)
+	resp, err := c.enviar(req)
 	if err != nil {
 		return Descarga{}, err
 	}
