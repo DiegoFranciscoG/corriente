@@ -1,0 +1,120 @@
+{"aviso_id":1,"orden":0,"sector_texto":"Calles Quito","es_via":true}
+{"aviso_id":1,"orden":1,"sector_texto":"Antonio J. de Sucre","es_via":true}
+{"aviso_id":1,"orden":2,"sector_texto":"Rocafuerte","es_via":true}
+{"aviso_id":1,"orden":3,"sector_texto":"Guayaquil","es_via":true}
+{"aviso_id":1,"orden":4,"sector_texto":"Castillo","es_via":true}
+{"aviso_id":1,"orden":5,"sector_texto":"Universidad Indoamérica","es_via":false}
+{"aviso_id":2,"orden":0,"sector_texto":"Calles Bolivar entre Guayaquil y Constantino Fernandez","es_via":true}
+{"aviso_id":2,"orden":1,"sector_texto":"Eloy Alfaro Tomas Sevilla Eugenio Espejo","es_via":true}
+{"aviso_id":2,"orden":2,"sector_texto":"Mariano Eguez","es_via":true}
+{"aviso_id":2,"orden":3,"sector_texto":"Lalama","es_via":true}
+{"aviso_id":2,"orden":4,"sector_texto":"Luis A Martínez","es_via":true}
+{"aviso_id":2,"orden":5,"sector_texto":"Mera","es_via":true}
+{"aviso_id":2,"orden":6,"sector_texto":"Montalvo","es_via":true}
+{"aviso_id":2,"orden":7,"sector_texto":"Cuenca","es_via":true}
+{"aviso_id":2,"orden":8,"sector_texto":"Francisco de Orellana Rocafuerte","es_via":true}
+{"aviso_id":2,"orden":9,"sector_texto":"Colon","es_via":true}
+{"aviso_id":2,"orden":10,"sector_texto":"Francisco de Araujo","es_via":true}
+{"aviso_id":2,"orden":11,"sector_texto":"Garcia Moreno","es_via":true}
+{"aviso_id":2,"orden":12,"sector_texto":"Lizardo Ruiz","es_via":true}
+{"aviso_id":3,"orden":0,"sector_texto":"Av. 9 de octubre entre Gonzales Suarez y Av. 13 de abril","es_via":true}
+{"aviso_id":3,"orden":1,"sector_texto":"Dr. Guillermo Real","es_via":true}
+{"aviso_id":3,"orden":2,"sector_texto":"German Valverde","es_via":true}
+{"aviso_id":3,"orden":3,"sector_texto":"Rafael María Moya","es_via":true}
+{"aviso_id":3,"orden":4,"sector_texto":"Eduardo Flores Torres","es_via":true}
+{"aviso_id":4,"orden":0,"sector_texto":"Paso Lateral Sur","es_via":true}
+{"aviso_id":4,"orden":1,"sector_texto":"Mirador de Huachi San Francisco","es_via":false}
+{"aviso_id":5,"orden":0,"sector_texto":"Calle Antonio Vallejo Via al Cementerio","es_via":true}
+{"aviso_id":6,"orden":0,"sector_texto":"Perpetuo Socorro","es_via":false}
+{"aviso_id":7,"orden":0,"sector_texto":"San José de Ayora","es_via":false}
+{"aviso_id":9,"orden":0,"sector_texto":"Las Parcelas","es_via":false}
+{"aviso_id":9,"orden":1,"sector_texto":"Vía Chontahuasi","es_via":true}
+{"aviso_id":10,"orden":0,"sector_texto":"Picuasi Pugro","es_via":false}
+{"aviso_id":10,"orden":1,"sector_texto":"Lomatica","es_via":false}
+{"aviso_id":10,"orden":2,"sector_texto":"Jahuapamba de Carabuela","es_via":false}
+{"aviso_id":11,"orden":0,"sector_texto":"Picuasi Pugro","es_via":false}
+{"aviso_id":11,"orden":1,"sector_texto":"Jahuapamba de Carabuela","es_via":false}
+{"aviso_id":12,"orden":0,"sector_texto":"Moronga","es_via":false}
+{"aviso_id":12,"orden":1,"sector_texto":"Tocachi","es_via":false}
+{"aviso_id":13,"orden":0,"sector_texto":"Empresa Integracion Avicola Oro","es_via":false}
+{"aviso_id":13,"orden":1,"sector_texto":"Granja Salinas","es_via":false}
+{"aviso_id":14,"orden":0,"sector_texto":"Pisquer Alto","es_via":false}
+{"aviso_id":15,"orden":0,"sector_texto":"Ayora","es_via":false}
+{"aviso_id":15,"orden":1,"sector_texto":"Calle Quito","es_via":true}
+{"aviso_id":15,"orden":2,"sector_texto":"Av. del Ejercito","es_via":true}
+{"aviso_id":16,"orden":0,"sector_texto":"Colimbuela","es_via":false}
+{"aviso_id":17,"orden":0,"sector_texto":"El Cascajo","es_via":false}
+{"aviso_id":18,"orden":0,"sector_texto":"Todo el sector rural de la isla Santa Cruz","es_via":false}
+{"aviso_id":19,"orden":0,"sector_texto":"Media Luna","es_via":false}
+{"aviso_id":20,"orden":0,"sector_texto":"Santa Rosa","es_via":false}
+{"aviso_id":21,"orden":0,"sector_texto":"El Trapiche","es_via":false}
+{"aviso_id":21,"orden":1,"sector_texto":"vía al Cascajo","es_via":true}
+{"aviso_id":22,"orden":0,"sector_texto":"Camote","es_via":false}
+{"aviso_id":22,"orden":1,"sector_texto":"Cascajo","es_via":false}
+{"aviso_id":22,"orden":2,"sector_texto":"Media Luna","es_via":false}
+{"aviso_id":22,"orden":3,"sector_texto":"Las Palmas","es_via":false}
+{"aviso_id":22,"orden":4,"sector_texto":"Camino Viejo","es_via":false}
+{"aviso_id":22,"orden":5,"sector_texto":"Túneles","es_via":false}
+{"aviso_id":22,"orden":6,"sector_texto":"Parte Del Barrio Central","es_via":false}
+{"aviso_id":23,"orden":0,"sector_texto":"Manzanillo","es_via":false}
+{"aviso_id":24,"orden":0,"sector_texto":"Barrio El Mirador","es_via":false}
+{"aviso_id":25,"orden":0,"sector_texto":"Barrio Tomás de Berlanga","es_via":false}
+{"aviso_id":26,"orden":0,"sector_texto":"Barrio Las Ninfas","es_via":false}
+{"aviso_id":27,"orden":0,"sector_texto":"Barrio El Mirador","es_via":false}
+{"aviso_id":28,"orden":0,"sector_texto":"Calle Temisclotes Revelo","es_via":true}
+{"aviso_id":28,"orden":1,"sector_texto":"Vía. Playa Man","es_via":true}
+{"aviso_id":29,"orden":0,"sector_texto":"Calle Luz María Pizarro","es_via":true}
+{"aviso_id":29,"orden":1,"sector_texto":"Av. Circunvalación","es_via":true}
+{"aviso_id":30,"orden":0,"sector_texto":"El Socavón","es_via":false}
+{"aviso_id":31,"orden":0,"sector_texto":"El Chino","es_via":false}
+{"aviso_id":32,"orden":0,"sector_texto":"Barrio Los Cactus","es_via":false}
+{"aviso_id":33,"orden":0,"sector_texto":"Las Goteras","es_via":false}
+{"aviso_id":34,"orden":0,"sector_texto":"El Chino","es_via":false}
+{"aviso_id":35,"orden":0,"sector_texto":"Av. Armada Nacional","es_via":true}
+{"aviso_id":35,"orden":1,"sector_texto":"Calle Luis Tipan","es_via":true}
+{"aviso_id":35,"orden":2,"sector_texto":"Calle Colón","es_via":true}
+{"aviso_id":35,"orden":3,"sector_texto":"Calle Alberto Spencer","es_via":true}
+{"aviso_id":35,"orden":4,"sector_texto":"Calle Pancho Segura","es_via":true}
+{"aviso_id":35,"orden":5,"sector_texto":"Av. Jaime Roldos Aguilera","es_via":true}
+{"aviso_id":35,"orden":6,"sector_texto":"Calle Pedro Dias","es_via":true}
+{"aviso_id":35,"orden":7,"sector_texto":"Av. Washington Freire","es_via":true}
+{"aviso_id":35,"orden":8,"sector_texto":"Ave. Jaime Roldos","es_via":true}
+{"aviso_id":35,"orden":9,"sector_texto":"Calle Felipe Pizarro","es_via":true}
+{"aviso_id":35,"orden":10,"sector_texto":"Calle Angela Montero","es_via":true}
+{"aviso_id":35,"orden":11,"sector_texto":"Calle Segundo Rafael Zurita","es_via":true}
+{"aviso_id":35,"orden":12,"sector_texto":"Calle Peatonal N°1","es_via":true}
+{"aviso_id":35,"orden":13,"sector_texto":"Calle Julio Martines","es_via":true}
+{"aviso_id":35,"orden":14,"sector_texto":"Calle Jose Herrera Calvache","es_via":true}
+{"aviso_id":36,"orden":0,"sector_texto":"El Progreso","es_via":false}
+{"aviso_id":36,"orden":1,"sector_texto":"Callejon U","es_via":false}
+{"aviso_id":37,"orden":0,"sector_texto":"San Joaquín","es_via":false}
+{"aviso_id":38,"orden":0,"sector_texto":"El Chino Bajo","es_via":false}
+{"aviso_id":39,"orden":0,"sector_texto":"El Chino Bajo","es_via":false}
+{"aviso_id":40,"orden":0,"sector_texto":"Barrio Central desde Poza de los Flamengos hasta Iguana Crossing","es_via":false}
+{"aviso_id":41,"orden":0,"sector_texto":"Los Mellizos","es_via":false}
+{"aviso_id":41,"orden":1,"sector_texto":"Cerro Verde","es_via":false}
+{"aviso_id":41,"orden":2,"sector_texto":"El Papal","es_via":false}
+{"aviso_id":42,"orden":0,"sector_texto":"El Cura","es_via":false}
+{"aviso_id":43,"orden":0,"sector_texto":"Toda la zona rural","es_via":false}
+{"aviso_id":44,"orden":0,"sector_texto":"Barrio Los Jelíes","es_via":false}
+{"aviso_id":44,"orden":1,"sector_texto":"Calles Miconia","es_via":true}
+{"aviso_id":44,"orden":2,"sector_texto":"Roca Unión","es_via":true}
+{"aviso_id":44,"orden":3,"sector_texto":"Española","es_via":true}
+{"aviso_id":44,"orden":4,"sector_texto":"Los Flamingos","es_via":true}
+{"aviso_id":44,"orden":5,"sector_texto":"Cerro Azul","es_via":true}
+{"aviso_id":44,"orden":6,"sector_texto":"Los Ceibos","es_via":true}
+{"aviso_id":44,"orden":7,"sector_texto":"Los Túneles","es_via":true}
+{"aviso_id":44,"orden":8,"sector_texto":"El Coral","es_via":true}
+{"aviso_id":45,"orden":0,"sector_texto":"Cerro Grande","es_via":false}
+{"aviso_id":46,"orden":0,"sector_texto":"Barrio Central","es_via":false}
+{"aviso_id":46,"orden":1,"sector_texto":"Av. 16 de Marzo desde la Cruz Azul hasta el GAD Municipal Isabela","es_via":true}
+{"aviso_id":46,"orden":2,"sector_texto":"Av. Antonio Gil desde la agencia de EMETEBE hasta el restaurante Rustic","es_via":true}
+{"aviso_id":46,"orden":3,"sector_texto":"sus alrededores","es_via":true}
+{"aviso_id":47,"orden":0,"sector_texto":"Toda la zona urbana","es_via":false}
+{"aviso_id":47,"orden":1,"sector_texto":"rural","es_via":false}
+{"aviso_id":48,"orden":0,"sector_texto":"Barrio Pedregal 2","es_via":false}
+{"aviso_id":48,"orden":1,"sector_texto":"Av. Isabela","es_via":true}
+{"aviso_id":48,"orden":2,"sector_texto":"Calles San Cristóbal","es_via":true}
+{"aviso_id":48,"orden":3,"sector_texto":"Ballena","es_via":true}
+{"aviso_id":48,"orden":4,"sector_texto":"Cuatro Hermanos","es_via":true}
+{"aviso_id":49,"orden":0,"sector_texto":"Barrio Pedregal 2","es_via":false}
