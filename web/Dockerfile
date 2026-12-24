@@ -1,6 +1,6 @@
 # La página ya compilada. Los datos no van en la imagen: los pone el recolector
 # en la carpeta compartida /usr/share/nginx/html/datos.
-FROM node:24-alpine AS compilar
+FROM node:26-alpine AS compilar
 WORKDIR /web
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts --no-audit --no-fund
