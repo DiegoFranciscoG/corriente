@@ -35,12 +35,11 @@ export function Edificio({ dia, cortes, dudosos = [], desfase, ahora }: Props) {
       .filter((t) => !seguros.some((s) => s.hora === t.hora))
       .map((t) => ({ ...t, duda: true })),
   ]
+  const horarios = [...new Set(cortes.map((c) => rango(c.inicio, c.fin, desfase).replace(/^de /, '')))]
   const texto =
     cortes.length === 0
       ? `Edificio con ${dudosos.length > 0 ? 'algunas ventanas a media luz' : 'las 24 ventanas prendidas'}: ningún corte seguro para el ${diaLargo(dia)}.`
-      : `Edificio de 24 ventanas, una por hora. El ${diaLargo(dia)} se apagan las de ${cortes
-          .map((c) => rango(c.inicio, c.fin, desfase).replace(/^de /, ''))
-          .join(' y de ')}.`
+      : `Edificio de 24 ventanas, una por hora. El ${diaLargo(dia)} se apagan las de ${horarios.join(' y de ')}.`
 
   return (
     <div className="edificio" role="img" aria-label={texto}>

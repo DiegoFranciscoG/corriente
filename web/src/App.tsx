@@ -275,7 +275,7 @@ function Pagina({ datos, cantones, mapa, ahora, canton, buscado, sinRed, elegir 
               <li className="corte">Corte anunciado</li>
               <li className="posible">Puede haber: el aviso no dice el cantón</li>
               <li className="sin">Sin cortes, y su empresa sí avisa</li>
-              <li className="nose">No se sabe: su empresa no avisa en su página</li>
+              <li className="nose">No se sabe: no hay un aviso que se pueda leer</li>
             </ul>
             <ul className="cantones-corte">
               {conAnuncio.map((c) => (

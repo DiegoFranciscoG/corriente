@@ -14,8 +14,8 @@ export function Seguir({ canton, callada }: { canton: Canton; callada?: string }
       </p>
       {callada && (
         <p>
-          <strong>Hoy llegaría vacío:</strong> {callada} no avisa en su página. Si empieza a publicar cortes,
-          se llenará solo.
+          <strong>Hoy llegaría vacío:</strong> no hay avisos de {callada} que se puedan leer. Si aparecen, se
+          llenará solo.
         </p>
       )}
       <div className="seguir-botones">
