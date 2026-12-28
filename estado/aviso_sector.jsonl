@@ -118,3 +118,24 @@
 {"aviso_id":48,"orden":3,"sector_texto":"Ballena","es_via":true}
 {"aviso_id":48,"orden":4,"sector_texto":"Cuatro Hermanos","es_via":true}
 {"aviso_id":49,"orden":0,"sector_texto":"Barrio Pedregal 2","es_via":false}
+{"aviso_id":52,"orden":0,"sector_texto":"Calles: Av 12 de Noviembre entre Maldonado y Av el Rey","es_via":true}
+{"aviso_id":52,"orden":1,"sector_texto":"Abdon Calderon","es_via":true}
+{"aviso_id":52,"orden":2,"sector_texto":"Av Cevallos entre Abdon Calderon y Aillon","es_via":true}
+{"aviso_id":52,"orden":3,"sector_texto":"Primera Imprenta","es_via":true}
+{"aviso_id":52,"orden":4,"sector_texto":"Darquea","es_via":true}
+{"aviso_id":52,"orden":5,"sector_texto":"Bolivar","es_via":true}
+{"aviso_id":52,"orden":6,"sector_texto":"Rocafuerte","es_via":true}
+{"aviso_id":52,"orden":7,"sector_texto":"Colon. Cuenca","es_via":true}
+{"aviso_id":52,"orden":8,"sector_texto":"Pedro Moncayo","es_via":true}
+{"aviso_id":52,"orden":9,"sector_texto":"Lopez de Solís","es_via":true}
+{"aviso_id":52,"orden":10,"sector_texto":"Av Unidad Nacional","es_via":true}
+{"aviso_id":52,"orden":11,"sector_texto":"Filomentor Cuesta","es_via":true}
+{"aviso_id":52,"orden":12,"sector_texto":"Miguel Suarez","es_via":true}
+{"aviso_id":52,"orden":13,"sector_texto":"Todo el Sector Sector la Merced","es_via":true}
+{"aviso_id":53,"orden":0,"sector_texto":"Cantón Pillaro: Calles Rocafuerte","es_via":false}
+{"aviso_id":53,"orden":1,"sector_texto":"Atipillahuazo","es_via":false}
+{"aviso_id":53,"orden":2,"sector_texto":"Cochalo","es_via":false}
+{"aviso_id":53,"orden":3,"sector_texto":"Tunguipamba","es_via":false}
+{"aviso_id":53,"orden":4,"sector_texto":"Guanguivana","es_via":false}
+{"aviso_id":53,"orden":5,"sector_texto":"Tasinteo","es_via":false}
+{"aviso_id":53,"orden":6,"sector_texto":"Curiquingue","es_via":false}
